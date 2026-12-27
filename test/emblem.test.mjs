@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import site from '../src/_data/site.json' with { type: 'json' };
-import { drawEmblems } from '../lib/emblems.mjs';
+import { drawEmblems, drawMarks } from '../lib/emblems.mjs';
 import { buildSite } from './support/build-site.mjs';
 
 let built;
@@ -29,14 +29,49 @@ test('letters are hidden by fill, which SVG applies to a tspan', () => {
   assert.match(drawEmblems().boot, /@keyframes a-type\{from\{fill-opacity:0\}\}/);
 });
 
-for (const [name, svg] of Object.entries(drawEmblems())) {
-  test(`the ${name} emblem is self-contained and stays still under reduced motion`, () => {
+test('a lead shows its logo beside its name, and a lead without one shows none', async () => {
+  const html = await built.read('index.html');
+  const leads = html.match(/<li class="lead">.*?<\/li>/gs);
+  site.leads.forEach((lead, i) => {
+    const logo = lead.logo ? `<img class="mark" src="/logo/${lead.logo}" width="64" height="64" alt="">` : '';
+    assert.ok(leads[i].includes(`<h3>${logo}${lead.name}</h3>`), lead.name);
+  });
+  assert.equal(site.leads[0].logo, 'thurbox-mark-boot.svg');
+});
+
+test('the page for a wrong address opens with the mark alone', async () => {
+  assert.match(
+    await built.read('404.html'),
+    /<section class="hero">.*<img class="mark" src="\/logo\/thurbeen-mark-boot\.svg" width="64" height="64" alt="Thurbeen logo">\s*<h1>/s,
+  );
+});
+
+test('the header keeps the still mark', async () => {
+  for (const page of ['index.html', '404.html']) {
+    const html = await built.read(page);
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    assert.match(header, /src="\/mark\.svg"/);
+    assert.doesNotMatch(header, /\/logo\//);
+  }
+});
+
+test('the served marks are the drawn ones', async () => {
+  for (const [file, svg] of Object.entries(drawMarks())) assert.equal(await built.read(`logo/${file}`), svg);
+});
+
+const drawings = {
+  ...Object.fromEntries(Object.entries(drawEmblems()).map(([name, svg]) => [`_includes/emblem/thurbeen-${name}.svg`, svg])),
+  ...Object.fromEntries(Object.entries(drawMarks()).map(([file, svg]) => [`logo/${file}`, svg])),
+};
+
+for (const [path, svg] of Object.entries(drawings)) {
+  test(`${path} is self-contained and stays still under reduced motion`, () => {
     assert.doesNotMatch(svg, /<script|\son\w+=|href=|url\(|@import|<foreignObject/i);
     assert.deepEqual(svg.match(/https?:\/\/[^"]*/g), ['http://www.w3.org/2000/svg']);
     assert.match(svg, /@media \(prefers-reduced-motion:reduce\)\{\[data-a\]\{animation:none\}\}/);
   });
 
-  test(`the committed ${name} emblem is the one the generator draws`, async () => {
-    assert.equal(await readFile(new URL(`../src/_includes/emblem/thurbeen-${name}.svg`, import.meta.url), 'utf8'), svg);
+  test(`${path} is the one the generator draws`, async () => {
+    assert.equal(await readFile(new URL(`../src/${path}`, import.meta.url), 'utf8'), svg);
   });
 }

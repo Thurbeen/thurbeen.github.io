@@ -9,7 +9,7 @@ npm run dev       # serve the site locally and rebuild on change
 npm test          # build the site against a fake GitHub API and check the pages
 npm run build     # write the site to _site/
 npm run snapshot  # refresh snapshot.json from GitHub
-npm run emblems   # redraw the animated logos in src/_includes/emblem/
+npm run emblems   # redraw the animated logos in src/_includes/emblem and src/logo
 ```
 
 ## Where the content comes from
@@ -21,6 +21,7 @@ npm run emblems   # redraw the animated logos in src/_includes/emblem/
 | The same list when the API cannot return it | `snapshot.json` |
 | The demo videos | The releases of each project, read at each build |
 | The look: colours, fonts, panels | Copied from the site of [thurbox](https://github.com/Thurbeen/thurbox/tree/main/website) |
+| The logo of a leading project | `logo` of the lead in `src/_data/site.json`: a square SVG in `src/logo`, or no value for none |
 | The animated logo | `emblem` in `src/_data/site.json`: `boot`, `dispatch` or `drop`, drawn by `lib/emblems.mjs` |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics

@@ -83,8 +83,8 @@ test('headings are in Press Start 2P, and no text waits for a font', () => {
 
 for (const [family, file] of Object.entries(FONTS)) {
   test(`${family} is served from the site with its licence`, async () => {
-    assert.match(css, new RegExp(`font-family: "?${family}"?;[^}]*src: url\\("/fonts/${file}-400\\.woff2"\\)`));
-    await access(new URL(`../src/fonts/${file}-400.woff2`, import.meta.url));
+    assert.match(css, new RegExp(`font-family: "?${family}"?;[^}]*src: url\\("/fonts/${file}\\.woff2"\\)`));
+    await access(new URL(`../src/fonts/${file}.woff2`, import.meta.url));
     const licence = await readFile(new URL(`../src/fonts/${file}-OFL.txt`, import.meta.url), 'utf8');
     assert.match(licence, /SIL OPEN FONT LICENSE Version 1\.1/i);
   });

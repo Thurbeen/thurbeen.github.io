@@ -1,11 +1,10 @@
-@font-face { font-family: Inter; font-weight: 400 700; font-display: swap; src: url("/fonts/inter-400.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url("/fonts/jetbrains-mono-400.woff2") format("woff2"); }
-@font-face { font-family: "Press Start 2P"; font-weight: 400; font-display: swap; src: url("/fonts/press-start-2p-400.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400 700; font-display: swap; src: url("/fonts/inter.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); }
+@font-face { font-family: "Press Start 2P"; font-weight: 400; font-display: swap; src: url("/fonts/press-start-2p.woff2") format("woff2"); }
 
 :root {
   color-scheme: dark;
   --bg-primary: #15120f;
-  --bg-secondary: #1e1a16;
   --bg-card: #1e1a16;
   --bg-code: #0d0b09;
   --text-primary: #e0e0e0;
@@ -34,7 +33,6 @@
   :root {
     color-scheme: light;
     --bg-primary: #f6f1ea;
-    --bg-secondary: #ede5da;
     --bg-card: #fffcf7;
     --bg-code: #fbf7f1;
     --text-primary: #1d1915;
@@ -128,6 +126,7 @@ nav a:hover { color: var(--text-primary); text-decoration: underline; }
   mask-image: linear-gradient(to bottom, #000 35%, transparent);
 }
 .hero .wrap { position: relative; }
+.hero .mark { display: block; width: 9rem; height: 9rem; margin: 0 auto 2rem; }
 .emblem { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto 2rem; }
 h1 { max-width: 24ch; margin: 0 auto 1.5rem; font-size: clamp(1.15rem, 4.4vw, 2.4rem); }
 .intro { max-width: 40rem; margin: 0 auto 2rem; color: var(--text-primary); font-size: 1.125rem; }
@@ -151,7 +150,7 @@ h1 { max-width: 24ch; margin: 0 auto 1.5rem; font-size: clamp(1.15rem, 4.4vw, 2.
 .lead, .group, .community li { border: 1px solid var(--hud-edge); background: var(--bg-card); box-shadow: var(--bevel); }
 .lead { display: grid; gap: 1.5rem; align-items: center; margin-top: 2rem; padding: 1.5rem; }
 .lead-text, .demo { min-width: 0; }
-.lead h3 { font-size: 1.5rem; }
+.lead h3 { display: flex; align-items: center; gap: .75rem; font-size: 1.5rem; }
 .kind { margin: .25rem 0 .75rem; color: var(--accent); font: .75rem/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font: .875rem/1.6 var(--font-mono); }
 .demo video { display: block; width: 100%; height: auto; border: 1px solid var(--hud-edge); background: var(--bg-code); box-shadow: var(--bevel), var(--shadow-panel); }

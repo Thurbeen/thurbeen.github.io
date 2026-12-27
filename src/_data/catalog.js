@@ -18,8 +18,9 @@ async function releasesIfReadable(name) {
 
 async function demoIfAvailable({ name, releases }, file) {
   const video = findDemo(releases, file);
-  if (!video) return null;
+  if (!video && !file) return null;
   try {
+    if (!video) throw new Error(`no release holds ${file}`);
     return { ...(await prepareDemo(name, video)), origin: describeOrigin(name, video, releases) };
   } catch (error) {
     warn(`${name} is shown without its demo`, error);

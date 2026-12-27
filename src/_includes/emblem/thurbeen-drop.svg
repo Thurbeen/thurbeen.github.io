@@ -24,6 +24,7 @@
 <rect x="-8" y="-4" width="286" height="70" rx="14" fill="#1a080a"/>
 <g>
 <g data-a="drop" style="--at:0.05s;--for:0.6s">
+<rect x="6" y="7" width="52" height="27" rx="8" fill="#1a080a"/>
 <rect pathLength="1" x="7.25" y="8.25" width="49.5" height="24.5" rx="6.75" fill="none" stroke="#ff5c54" stroke-width="2.5"/>
 <text x="13" y="28" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="15" font-weight="700" fill="#6eff6e"><tspan>~</tspan><tspan>/</tspan></text>
 <g><rect x="35" y="20.5" width="12" height="5.5" rx="1" fill="#6eff6e"/></g>

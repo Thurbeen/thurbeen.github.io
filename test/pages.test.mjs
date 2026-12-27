@@ -8,8 +8,12 @@ import { buildSite } from './support/build-site.mjs';
 const PAGES = ['index.html', '404.html'];
 const EMBLEM = `/emblem/thurbeen-${content.emblem}.svg`;
 const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
-const fontUrls = FONTS.map((font) => `/fonts/${font}-400.woff2`);
-const IMAGES = { 'index.html': ['/mark.svg', EMBLEM], '404.html': ['/mark.svg'] };
+const fontUrls = FONTS.map((font) => `/fonts/${font}.woff2`);
+const LEAD_LOGOS = content.leads.flatMap(({ logo }) => (logo ? [`/logo/${logo}`] : []));
+const IMAGES = {
+  'index.html': ['/mark.svg', EMBLEM, ...LEAD_LOGOS],
+  '404.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg'],
+};
 const MAX_PAGE_BYTES = 50 * 1024;
 
 let site;
@@ -21,14 +25,17 @@ before(async () => {
 });
 after(() => site?.remove());
 
-test('the site is two pages, the fonts with their licences, the icon, the chosen emblem, robots.txt and the sitemap', async () => {
+test('the site is two pages, the fonts with their licences, the icon, the logos, robots.txt and the sitemap', async () => {
   assert.deepEqual((await readdir(site.output, { recursive: true })).sort(), [
     '404.html',
     'emblem',
     EMBLEM.slice(1),
     'fonts',
-    ...FONTS.flatMap((font) => [`fonts/${font}-400.woff2`, `fonts/${font}-OFL.txt`]),
+    ...FONTS.flatMap((font) => [`fonts/${font}-OFL.txt`, `fonts/${font}.woff2`]),
     'index.html',
+    'logo',
+    'logo/thurbeen-mark-boot.svg',
+    'logo/thurbox-mark-boot.svg',
     'mark.svg',
     'robots.txt',
     'sitemap.xml',
