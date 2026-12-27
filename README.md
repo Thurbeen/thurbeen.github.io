@@ -24,6 +24,7 @@ npm run emblems   # redraw the animated logos in src/_includes/emblem and src/lo
 | The logo of a leading project | `logo` of the lead in `src/_data/site.json`: a square SVG in `src/logo`, or no value for none |
 | The logo it plays once when it scrolls into view | `logoInView` of the lead: an animated SVG in `src/logo` that ends as `logo`. Browsers without scroll timelines keep `logo` |
 | The Thurcast logo | `brand/icon.svg` and `brand/icon-animated.svg` of [thurcast](https://github.com/Thurbeen/thurcast), copied to `src/logo` |
+| The VEGA logo | `brand/vega-mark.svg` and `brand/vega-mark-animated.svg` of [vega](https://github.com/Thurbeen/vega), copied to `src/logo` |
 | The animated logo | `emblem` in `src/_data/site.json`: `boot`, `dispatch` or `drop`, drawn by `lib/emblems.mjs` |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics
