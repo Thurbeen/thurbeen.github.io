@@ -18,7 +18,7 @@ async function buildWith(apiOptions) {
 const namesIn = (html) => [...html.matchAll(/<a class="name" href=".*?">(.*?)<\/a>/g)].map(([, name]) => name);
 const groupOf = (html, id) => html.split('<section class="group"').find((part) => part.includes(`id="g-${id}"`));
 const snapshot = JSON.parse(await readFile(new URL('../snapshot.json', import.meta.url), 'utf8'));
-const LEADS_AND_HIDDEN = ['thurbox', 'thurcast', 'vega', '.github'];
+const LEADS_AND_HIDDEN = ['thurbox', 'thurcast', 'vega', '.github', 'thurbeen.github.io'];
 
 test('only public, live, original repositories that are neither leads nor hidden are listed', async () => {
   const { api, html } = await buildWith({

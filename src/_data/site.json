@@ -89,7 +89,8 @@
     }
   ],
   "hide": [
-    ".github"
+    ".github",
+    "thurbeen.github.io"
   ],
   "communityTitle": "Take part",
   "community": [
@@ -106,7 +107,7 @@
     {
       "label": "Write a mod",
       "href": "https://thurbox.thurbeen.eu/mods.html",
-      "text": "A public repository with the thurbox-mods topic appears in the thurbox gallery and on this page."
+      "text": "A public repository with the thurbox-mods topic appears in the thurbox gallery."
     }
   ],
   "footer": "No cookies, no trackers, no third-party requests. This page is static, hosted on GitHub Pages, and its project list is rebuilt from the public GitHub API.",

@@ -98,14 +98,6 @@
     "release": null
   },
   {
-    "name": "thurbeen.github.io",
-    "url": "https://github.com/Thurbeen/thurbeen.github.io",
-    "description": "The Thurbeen organisation website",
-    "language": null,
-    "topics": [],
-    "release": null
-  },
-  {
     "name": "thurbox-claude-accounts",
     "url": "https://github.com/Thurbeen/thurbox-claude-accounts",
     "description": "Several Claude Code accounts: login and quota per account, a session on the account you choose, and moving a session between accounts",
