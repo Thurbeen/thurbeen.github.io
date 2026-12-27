@@ -62,6 +62,8 @@
     },
     {
       "name": "vega",
+      "logo": "vega-mark.svg",
+      "logoInView": "vega-mark-animated.svg",
       "kind": "Mission Control for Fleet · Rust · MIT",
       "text": "You say what you need. VEGA dispatches each piece of work to a worker Task, follows it, brings you the worker's questions and reports the result. It never does the work itself.",
       "links": [

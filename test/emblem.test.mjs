@@ -40,14 +40,16 @@ test('a lead shows its logo beside its name, and a lead without one shows none',
   assert.equal(site.leads[0].logo, 'thurbox-mark-boot.svg');
 });
 
-test('the Thurcast lead rests on the still logo and plays the animated one', async () => {
-  const lead = site.leads.find(({ name }) => name === 'thurcast');
-  const still = await built.read(`logo/${lead.logo}`);
-  const animated = await built.read(`logo/${lead.logoInView}`);
-  assert.doesNotMatch(still, /data-a/);
-  assert.doesNotMatch(animated, /<script|\son\w+=|href=|url\(|@import|<foreignObject|infinite/i);
-  assert.match(animated, /@media \(prefers-reduced-motion:reduce\)\{\[data-a\]\{animation:none\}\}/);
-});
+for (const name of ['thurcast', 'vega']) {
+  test(`the ${name} lead rests on the still logo and plays the animated one`, async () => {
+    const lead = site.leads.find((candidate) => candidate.name === name);
+    const still = await built.read(`logo/${lead.logo}`);
+    const animated = await built.read(`logo/${lead.logoInView}`);
+    assert.doesNotMatch(still, /data-a/);
+    assert.doesNotMatch(animated, /<script|\son\w+=|href=|url\(|@import|<foreignObject|infinite/i);
+    assert.match(animated, /@media \(prefers-reduced-motion:reduce\)\{\[data-a\]\{animation:none\}\}/);
+  });
+}
 
 test('the page for a wrong address opens with the mark alone', async () => {
   assert.match(
