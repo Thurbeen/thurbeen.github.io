@@ -20,6 +20,11 @@ test('the hero opens with the chosen emblem, sized so that nothing shifts', asyn
   );
 });
 
+test('the served emblem is the chosen drawing', async () => {
+  const served = await built.read(`emblem/thurbeen-${site.emblem}.svg`);
+  assert.equal(served.trim(), drawEmblems()[site.emblem].trim());
+});
+
 test('letters are hidden by fill, which SVG applies to a tspan', () => {
   assert.match(drawEmblems().boot, /@keyframes a-type\{from\{fill-opacity:0\}\}/);
 });
