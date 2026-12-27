@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { after, test } from 'node:test';
 import { buildSite } from './support/build-site.mjs';
-import { repo, serveGithubApi } from './support/github-api.mjs';
+import { release, repo, serveGithubApi } from './support/github-api.mjs';
 
 const cleanups = [];
 after(() => Promise.all(cleanups.map((cleanup) => cleanup())));
@@ -35,8 +35,8 @@ test('only public, live, original repositories that are neither leads nor hidden
   assert.deepEqual(namesIn(html), ['listed']);
   assert.doesNotMatch(html, /secret-|internal|forked|retired/);
   assert.deepEqual(
-    api.requests.map(({ path }) => path),
-    ['/orgs/Thurbeen/repos', '/repos/Thurbeen/listed/releases/latest'],
+    api.requests.map(({ path }) => path).sort(),
+    ['/orgs/Thurbeen/repos', ...['listed', 'thurbox', 'thurcast', 'vega'].map((name) => `/repos/Thurbeen/${name}/releases`)],
   );
   assert.ok(api.requests.every(({ authorization }) => authorization === 'Bearer test-token'));
 });
@@ -62,7 +62,7 @@ test('a row shows the description, the language and the latest release, escaped'
       repo('full', { description: 'Panes <b>& more</b>', language: 'Lua' }),
       repo('bare', { description: null, language: null }),
     ],
-    releases: { full: 'v1.2.3' },
+    releases: { full: [release('v1.2.3', '2026-12-02T10:00:00Z'), release('media', '2026-12-03T10:00:00Z')] },
   });
   assert.match(html, /<span class="desc">Panes &lt;b&gt;&amp; more&lt;\/b&gt;<\/span><span class="meta">Lua · v1\.2\.3<\/span>/);
   assert.match(html, />bare<\/a><span class="desc"><\/span><span class="meta"><\/span>/);

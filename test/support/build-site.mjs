@@ -9,15 +9,24 @@ const root = path.resolve(import.meta.dirname, '../..');
 
 export const UNREACHABLE_API = 'http://127.0.0.1:1';
 
-export async function buildSite({ apiUrl = UNREACHABLE_API, siteUrl = 'https://site.test' } = {}) {
-  const output = await mkdtemp(path.join(tmpdir(), 'thurbeen-site-'));
+export async function buildSite({ apiUrl = UNREACHABLE_API, siteUrl = 'https://site.test', mediaCache } = {}) {
+  const workspace = await mkdtemp(path.join(tmpdir(), 'thurbeen-site-'));
+  const output = path.join(workspace, 'site');
   await run(process.execPath, ['node_modules/@11ty/eleventy/cmd.cjs', `--output=${output}`], {
     cwd: root,
-    env: { PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_API_URL: apiUrl, GITHUB_TOKEN: 'test-token', SITE_URL: siteUrl },
+    env: {
+      PATH: process.env.PATH,
+      HOME: process.env.HOME,
+      GITHUB_API_URL: apiUrl,
+      GITHUB_TOKEN: 'test-token',
+      SITE_URL: siteUrl,
+      MEDIA_CACHE_DIR: mediaCache ?? path.join(workspace, 'media-cache'),
+    },
   });
   return {
     output,
     read: (name) => readFile(path.join(output, name), 'utf8'),
-    remove: () => rm(output, { recursive: true }),
+    readBytes: (name) => readFile(path.join(output, name)),
+    remove: () => rm(workspace, { recursive: true }),
   };
 }

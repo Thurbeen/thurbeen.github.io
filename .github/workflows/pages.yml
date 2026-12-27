@@ -34,6 +34,9 @@ jobs:
           node-version: 26
           cache: npm
 
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends ffmpeg
+
       - run: npm ci
 
       - run: npm test
@@ -41,6 +44,13 @@ jobs:
       - id: pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Keep the demo videos between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/media
+          key: media-${{ hashFiles('lib/demo-media.mjs') }}-${{ github.run_id }}
+          restore-keys: media-${{ hashFiles('lib/demo-media.mjs') }}-
 
       - run: npm run build
         env:

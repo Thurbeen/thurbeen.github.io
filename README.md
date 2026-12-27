@@ -19,6 +19,8 @@ npm run emblems   # redraw the animated logos in src/_includes/emblem/
 | The three leading projects, every fixed text, the group topics and the hidden repositories | `src/_data/site.json` |
 | Every other project: name, description, language, latest release | The public GitHub API, read at each build |
 | The same list when the API cannot return it | `snapshot.json` |
+| The demo videos | The releases of each project, read at each build |
+| The look: colours, fonts, panels | Copied from the site of [thurbox](https://github.com/Thurbeen/thurbox/tree/main/website) |
 | The animated logo | `emblem` in `src/_data/site.json`: `boot`, `dispatch` or `drop`, drawn by `lib/emblems.mjs` |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics
@@ -28,6 +30,22 @@ projects". To change a row, edit the description or the topics of its repository
 `.github/workflows/pages.yml` tests and builds every pull request, and deploys on a push to
 `main`, on demand and once a day. The API allows few requests without a token, so set
 `GITHUB_TOKEN` when a local build falls back to the snapshot.
+
+## Demo videos
+
+The build downloads each video, cuts its poster and serves both from the site; none is committed.
+It needs `ffmpeg`. Downloads stay in `.cache/media`, and a video over 8 MB is served as 720p H.264.
+
+- A listed project shows the MP4 of its latest release, or of a release tagged `media` or
+  `media-…`. Attach one to a release and it appears at the next daily build.
+- A leading project shows the file that `demo.file` names in `src/_data/site.json`, from whichever
+  release holds it. When the video changes, check `demo.text`, which says what it shows.
+- A video that cannot be downloaded or read is left out, and so are all of them when the list comes
+  from the snapshot.
+
+The fonts in `src/fonts` are under the SIL Open Font License, next to their licences.
+
+## Upkeep
 
 Two things need a person:
 
