@@ -73,6 +73,7 @@ nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font: .9rem/1 var(
 nav a { display: inline-block; padding: .6rem 0; color: var(--text); }
 
 .hero { padding: 4rem 0 3rem; }
+.emblem { display: block; width: min(100%, 30rem); height: auto; margin-bottom: 2rem; }
 .prompt { margin-bottom: 1rem; color: var(--green); font: 700 1rem/1 var(--mono); }
 .prompt i {
   display: inline-block;
@@ -153,5 +154,5 @@ footer { margin-top: 2rem; padding: 2rem 0 3rem; border-top: 1px solid var(--lin
   .tree > li { padding-left: 1.4rem; }
   .tree > li::after { width: 1rem; }
   .repos li { grid-template-columns: minmax(0, 1fr); }
-  .meta { line-height: 1.5; }
+  .meta { line-height: 1.5; white-space: normal; }
 }

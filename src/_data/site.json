@@ -1,6 +1,7 @@
 {
   "title": "Thurbeen — open-source tools for running coding agents",
   "description": "Thurbeen is the GitHub organisation behind thurbox and Fleet: a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
+  "emblem": "boot",
   "headline": "Open-source tools for running coding agents.",
   "intro": "Thurbeen is the GitHub organisation behind thurbox and Fleet. It publishes a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
   "primary": {

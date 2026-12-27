@@ -8,6 +8,7 @@
     "build": "eleventy",
     "dev": "eleventy --serve",
     "test": "node --test \"test/*.test.mjs\"",
+    "emblems": "node lib/write-emblems.mjs",
     "snapshot": "node lib/write-snapshot.mjs"
   },
   "devDependencies": {

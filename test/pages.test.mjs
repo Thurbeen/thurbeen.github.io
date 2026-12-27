@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import htmlhint from 'htmlhint';
+import content from '../src/_data/site.json' with { type: 'json' };
 import { buildSite } from './support/build-site.mjs';
 
 const PAGES = ['index.html', '404.html'];
+const EMBLEM = `/emblem/thurbeen-${content.emblem}.svg`;
+const IMAGES = { 'index.html': ['/mark.svg', EMBLEM], '404.html': ['/mark.svg'] };
 const MAX_PAGE_BYTES = 50 * 1024;
 
 let site;
@@ -16,9 +19,11 @@ before(async () => {
 });
 after(() => site?.remove());
 
-test('the site is two pages, the icon, robots.txt and the sitemap', async () => {
+test('the site is two pages, the icon, the chosen emblem, robots.txt and the sitemap', async () => {
   assert.deepEqual((await readdir(site.output, { recursive: true })).sort(), [
     '404.html',
+    'emblem',
+    EMBLEM.slice(1),
     'index.html',
     'mark.svg',
     'robots.txt',
@@ -36,7 +41,7 @@ for (const page of PAGES) {
       ...html.matchAll(/url\(([^)]*)\)/g),
     ].map(([, url]) => url);
     assert.ok(loaded.length > 0);
-    assert.deepEqual([...new Set(loaded)], ['/mark.svg']);
+    assert.deepEqual([...new Set(loaded)], IMAGES[page]);
   });
 
   test(`${page} has one h1, its landmarks and a skip link that comes first`, () => {
@@ -49,9 +54,10 @@ for (const page of PAGES) {
     assert.match(html, /<html lang="en">/);
   });
 
-  test(`${page} weighs less than 50 KB with its styles`, () => {
+  test(`${page} weighs less than 50 KB with its styles and images`, async () => {
     assert.match(pages[page], /<style>[^<]+<\/style>/);
-    assert.ok(Buffer.byteLength(pages[page]) < MAX_PAGE_BYTES);
+    const images = await Promise.all(IMAGES[page].map((image) => site.read(image)));
+    assert.ok(Buffer.byteLength([pages[page], ...images].join('')) < MAX_PAGE_BYTES);
   });
 
   test(`${page} passes htmlhint`, async () => {

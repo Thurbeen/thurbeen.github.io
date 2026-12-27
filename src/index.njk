@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 <section class="hero"><div class="wrap">
-<p class="prompt" aria-hidden="true">~/<i></i></p>
+<img class="emblem" src="/emblem/thurbeen-{{ site.emblem }}.svg" width="286" height="70" alt="Thurbeen logo" decoding="async">
 <h1>{{ site.headline }}</h1>
 <p class="intro">{{ site.intro }}</p>
 <p class="cta"><a class="btn" href="{{ site.primary.href }}">{{ site.primary.label }}</a><a href="{{ site.secondary.href }}">{{ site.secondary.label }}</a></p>
@@ -10,7 +10,7 @@ layout: base.njk
 <section id="start" aria-labelledby="h-start"><div class="wrap">
 <h2 id="h-start"><small aria-hidden="true">~/</small>{{ site.leadsTitle | lower }}</h2>
 <p class="lede">{{ site.leadsIntro }}</p>
-<ol class="tree">
+<ol class="tree" role="list">
 {%- for lead in site.leads %}
 <li><div class="node">
 <h3>{{ lead.name }}</h3>
@@ -28,7 +28,7 @@ layout: base.njk
 <section class="group" aria-labelledby="g-{{ group.id }}">
 <h3 id="g-{{ group.id }}">{{ group.title }} <span class="count">{{ group.repos.length }}</span></h3>
 <p class="lede">{{ group.intro }}</p>
-<ul class="repos">
+<ul class="repos" role="list">
 {%- for repo in group.repos %}
 <li><a class="name" href="{{ repo.url }}">{{ repo.name }}</a><span class="desc">{{ repo.description }}</span><span class="meta">{{ repo.language }}{% if repo.language and repo.release %} · {% endif %}{{ repo.release }}</span></li>
 {%- endfor %}
@@ -38,7 +38,7 @@ layout: base.njk
 </div></section>
 <section id="take-part" aria-labelledby="h-part"><div class="wrap">
 <h2 id="h-part"><small aria-hidden="true">~/</small>{{ site.communityTitle | lower }}</h2>
-<ul class="community">
+<ul class="community" role="list">
 {%- for item in site.community %}
 <li><h3><a href="{{ item.href }}">{{ item.label }}</a></h3><p>{{ item.text }}</p></li>
 {%- endfor %}
