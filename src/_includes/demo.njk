@@ -1,0 +1,3 @@
+{% macro player(name, demo) -%}
+<video src="{{ demo.src }}" poster="{{ demo.poster }}" width="{{ demo.width }}" height="{{ demo.height }}" preload="none" controls playsinline aria-label="Demo of {{ name }}"></video>
+{%- endmacro %}

@@ -17,6 +17,7 @@
   "leads": [
     {
       "name": "thurbox",
+      "logo": "thurbox-mark-boot.svg",
       "kind": "Terminal interface · Rust · MIT",
       "text": "Coding agents side by side in one terminal: a TUI you reshape in Lua, with sessions that outlive the interface, locally or over ssh. It runs on Fleet, the engine that ships with it: you declare a Task, and Fleet starts the agent session, keeps it running, tracks its pull requests and records the result.",
       "links": [
@@ -36,7 +37,11 @@
           "label": "Source",
           "href": "https://github.com/Thurbeen/thurbox"
         }
-      ]
+      ],
+      "demo": {
+        "file": "thurbox-showcase.mp4",
+        "text": "Many agents on one screen, a Task from a brief, a Question answered, child Tasks with their results, sessions that keep running after you quit, and live theme previews. The agents in the recording are scripted stand-ins."
+      }
     },
     {
       "name": "thurcast",
@@ -47,7 +52,11 @@
           "label": "Source",
           "href": "https://github.com/Thurbeen/thurcast"
         }
-      ]
+      ],
+      "demo": {
+        "file": "thurcast-demo.mp4",
+        "text": "A wish in the chat, an art direction, a picture to approve, a 3D model that moves, and a harbour with many characters. The characters, pictures and models shown are not covered by the MIT licence."
+      }
     },
     {
       "name": "vega",
@@ -58,7 +67,11 @@
           "label": "Source",
           "href": "https://github.com/Thurbeen/vega"
         }
-      ]
+      ],
+      "demo": {
+        "file": "vega-demo.mp4",
+        "text": "VEGA's first run: a first Task is dispatched, asks a question in its plan, and delivers."
+      }
     }
   ],
   "listTitle": "Everything else",

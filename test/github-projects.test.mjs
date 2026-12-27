@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
-import { groupProjects } from '../lib/github-projects.mjs';
+import { groupProjects } from '../lib/projects.mjs';
 import { repo, serveGithubApi } from './support/github-api.mjs';
 
 const run = promisify(execFile);
@@ -19,12 +19,12 @@ test('a snapshot is refused when a release cannot be read', async (context) => {
   const api = await serveGithubApi({ repos: [repo('half-read')], failReleases: true });
   context.after(api.close);
   const fetchAsTheSnapshotDoes = `import { fetchProjects } from './lib/github-projects.mjs';
-    await fetchProjects({ leads: [], hide: [] });`;
+    await fetchProjects({ hide: [] });`;
   await assert.rejects(
     run(process.execPath, ['--input-type=module', '--eval', fetchAsTheSnapshotDoes], {
       cwd: root,
       env: { PATH: process.env.PATH, GITHUB_API_URL: api.url },
     }),
-    /releases\/latest answered 403/,
+    /releases\S* answered 403/,
   );
 });
