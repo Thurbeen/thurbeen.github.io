@@ -33,7 +33,7 @@ test('a lead shows its logo beside its name, and a lead without one shows none',
   const html = await built.read('index.html');
   const leads = html.match(/<li class="lead">.*?<\/li>/gs);
   site.leads.forEach((lead, i) => {
-    const inView = lead.logoInView ? ` style="--logo-in-view:url(/logo/${lead.logoInView})"` : '';
+    const inView = lead.logoInView ? ` style="--logo:url(/logo/${lead.logo});--logo-in-view:url(/logo/${lead.logoInView})"` : '';
     const logo = lead.logo ? `<img class="mark" src="/logo/${lead.logo}" width="64" height="64" alt=""${inView}>` : '';
     assert.ok(leads[i].includes(`<h3>${logo}${lead.name}</h3>`), lead.name);
   });

@@ -15,7 +15,7 @@ layout: base.njk
 {%- for lead in site.leads %}
 <li class="lead">
 <div class="lead-text">
-<h3>{% if lead.logo %}<img class="mark" src="/logo/{{ lead.logo }}" width="64" height="64" alt=""{% if lead.logoInView %} style="--logo-in-view:url(/logo/{{ lead.logoInView }})"{% endif %}>{% endif %}{{ lead.name }}</h3>
+<h3>{% if lead.logo %}<img class="mark" src="/logo/{{ lead.logo }}" width="64" height="64" alt=""{% if lead.logoInView %} style="--logo:url(/logo/{{ lead.logo }});--logo-in-view:url(/logo/{{ lead.logoInView }})"{% endif %}>{% endif %}{{ lead.name }}</h3>
 <p class="kind">{{ lead.kind }}</p>
 <p>{{ lead.text }}</p>
 <p class="links">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</p>

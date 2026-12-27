@@ -101,6 +101,13 @@ test('nothing animates on the page itself', () => {
   assert.doesNotMatch(css.replace(inViewFlag, '').replace(flagOnLeads, ''), /@keyframes|animation:/);
 });
 
+test('a logo swaps in view over its still form, and not under reduced motion', () => {
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: no-preference\) \{\s*@container style\(--in-view: yes\) \{\s*\.mark\[style\] \{ background: var\(--logo\) center \/ contain; content: var\(--logo-in-view\); \}/,
+  );
+});
+
 test('the emblem fills the column of a phone', () => {
   assert.match(css, /\.emblem \{[^}]*width: min\(100%, 30rem\);[^}]*height: auto;/);
 });
