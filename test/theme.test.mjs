@@ -95,7 +95,17 @@ test('the vignette darkens the background and never the text', () => {
 });
 
 test('nothing animates on the page itself', () => {
-  assert.doesNotMatch(css, /@keyframes|animation:/);
+  const inViewFlag = '@keyframes in-view { 0%, 100% { --in-view: yes; } }';
+  const flagOnLeads = '.lead h3 { animation: in-view linear;';
+  assert.ok(css.includes(inViewFlag) && css.includes(flagOnLeads));
+  assert.doesNotMatch(css.replace(inViewFlag, '').replace(flagOnLeads, ''), /@keyframes|animation:/);
+});
+
+test('a logo swaps in view over its still form, and not under reduced motion', () => {
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: no-preference\) \{\s*@container style\(--in-view: yes\) \{\s*\.mark\[style\] \{ background: var\(--logo\) center \/ contain; content: var\(--logo-in-view\); \}/,
+  );
 });
 
 test('the emblem fills the column of a phone', () => {

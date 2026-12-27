@@ -22,6 +22,8 @@ npm run emblems   # redraw the animated logos in src/_includes/emblem and src/lo
 | The demo videos | The releases of each project, read at each build |
 | The look: colours, fonts, panels | Copied from the site of [thurbox](https://github.com/Thurbeen/thurbox/tree/main/website) |
 | The logo of a leading project | `logo` of the lead in `src/_data/site.json`: a square SVG in `src/logo`, or no value for none |
+| The logo it plays once when it scrolls into view | `logoInView` of the lead: an animated SVG in `src/logo` that ends as `logo`. Browsers without scroll timelines keep `logo` |
+| The Thurcast logo | `brand/icon.svg` and `brand/icon-animated.svg` of [thurcast](https://github.com/Thurbeen/thurcast), copied to `src/logo` |
 | The animated logo | `emblem` in `src/_data/site.json`: `boot`, `dispatch` or `drop`, drawn by `lib/emblems.mjs` |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics

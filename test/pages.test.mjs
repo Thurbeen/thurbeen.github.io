@@ -9,7 +9,9 @@ const PAGES = ['index.html', '404.html'];
 const EMBLEM = `/emblem/thurbeen-${content.emblem}.svg`;
 const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
 const fontUrls = FONTS.map((font) => `/fonts/${font}.woff2`);
-const LEAD_LOGOS = content.leads.flatMap(({ logo }) => (logo ? [`/logo/${logo}`] : []));
+const LEAD_LOGOS = content.leads.flatMap(({ logo, logoInView }) =>
+  [logo, logoInView].filter(Boolean).map((file) => `/logo/${file}`),
+);
 const IMAGES = {
   'index.html': ['/mark.svg', EMBLEM, ...LEAD_LOGOS],
   '404.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg'],
@@ -36,6 +38,8 @@ test('the site is two pages, the fonts with their licences, the icon, the logos,
     'logo',
     'logo/thurbeen-mark-boot.svg',
     'logo/thurbox-mark-boot.svg',
+    'logo/thurcast-mark-turntable.svg',
+    'logo/thurcast-mark.svg',
     'mark.svg',
     'robots.txt',
     'sitemap.xml',
