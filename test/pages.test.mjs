@@ -7,6 +7,8 @@ import { buildSite } from './support/build-site.mjs';
 
 const PAGES = ['index.html', '404.html'];
 const EMBLEM = `/emblem/thurbeen-${content.emblem}.svg`;
+const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
+const fontUrls = FONTS.map((font) => `/fonts/${font}-400.woff2`);
 const IMAGES = { 'index.html': ['/mark.svg', EMBLEM], '404.html': ['/mark.svg'] };
 const MAX_PAGE_BYTES = 50 * 1024;
 
@@ -19,11 +21,13 @@ before(async () => {
 });
 after(() => site?.remove());
 
-test('the site is two pages, the icon, the chosen emblem, robots.txt and the sitemap', async () => {
+test('the site is two pages, the fonts with their licences, the icon, the chosen emblem, robots.txt and the sitemap', async () => {
   assert.deepEqual((await readdir(site.output, { recursive: true })).sort(), [
     '404.html',
     'emblem',
     EMBLEM.slice(1),
+    'fonts',
+    ...FONTS.flatMap((font) => [`fonts/${font}-400.woff2`, `fonts/${font}-OFL.txt`]),
     'index.html',
     'mark.svg',
     'robots.txt',
@@ -34,14 +38,14 @@ test('the site is two pages, the icon, the chosen emblem, robots.txt and the sit
 for (const page of PAGES) {
   test(`${page} runs no script and loads nothing from another host`, () => {
     const html = pages[page];
-    assert.doesNotMatch(html, /<script|<iframe|<form|\son\w+=|javascript:|@import|@font-face|http-equiv/i);
+    assert.doesNotMatch(html, /<script|<iframe|<form|\son\w+=|javascript:|@import|http-equiv/i);
     const loaded = [
       ...html.matchAll(/<link[^>]*\shref="([^"]*)"/g),
       ...html.matchAll(/\s(?:src|srcset|poster|data)="([^"]*)"/g),
-      ...html.matchAll(/url\(([^)]*)\)/g),
+      ...html.matchAll(/url\("?([^)"]*)"?\)/g),
     ].map(([, url]) => url);
     assert.ok(loaded.length > 0);
-    assert.deepEqual([...new Set(loaded)], IMAGES[page]);
+    assert.deepEqual([...new Set(loaded)].sort(), [...IMAGES[page], ...fontUrls].sort());
   });
 
   test(`${page} has one h1, its landmarks and a skip link that comes first`, () => {
