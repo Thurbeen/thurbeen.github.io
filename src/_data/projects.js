@@ -1,17 +1,14 @@
-import { readFile } from 'node:fs/promises';
 import { fetchProjects, groupProjects } from '../../lib/github-projects.mjs';
 import { readSnapshot } from '../../lib/snapshot.mjs';
+import site from './site.json' with { type: 'json' };
 
 async function loadProjects() {
   try {
-    return await fetchProjects();
+    return await fetchProjects(site);
   } catch (error) {
-    console.warn(`GitHub is unavailable, listing the committed snapshot: ${error.message}`);
+    console.warn(`::warning::GitHub is unavailable, listing the committed snapshot: ${error.message}`);
     return readSnapshot();
   }
 }
 
-export default async function () {
-  const site = JSON.parse(await readFile(new URL('./site.json', import.meta.url), 'utf8'));
-  return groupProjects(await loadProjects(), site);
-}
+export default async () => groupProjects(await loadProjects(), site);

@@ -15,16 +15,17 @@ export const repo = (name, overrides = {}) => ({
   ...overrides,
 });
 
-export async function serveGithubApi({ repos = [], releases = {}, failReleases = false } = {}) {
+export async function serveGithubApi({ repos = [], releases = {}, failList = false, failReleases = false } = {}) {
   const requests = [];
   const server = createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');
-    requests.push(url.pathname);
+    requests.push({ path: url.pathname, authorization: request.headers.authorization });
     const reply = (status, body) => {
       response.writeHead(status, { 'content-type': 'application/json' });
       response.end(JSON.stringify(body));
     };
     if (url.pathname === '/orgs/Thurbeen/repos') {
+      if (failList) return reply(502, { message: 'Bad Gateway' });
       const start = (Number(url.searchParams.get('page') ?? 1) - 1) * PAGE_SIZE;
       return reply(200, repos.slice(start, start + PAGE_SIZE));
     }

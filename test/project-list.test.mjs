@@ -34,7 +34,11 @@ test('only public, live, original repositories that are neither leads nor hidden
   });
   assert.deepEqual(namesIn(html), ['listed']);
   assert.doesNotMatch(html, /secret-|internal|forked|retired/);
-  assert.ok(!api.requests.some((path) => /secret-|internal|forked|retired/.test(path)));
+  assert.deepEqual(
+    api.requests.map(({ path }) => path),
+    ['/orgs/Thurbeen/repos', '/repos/Thurbeen/listed/releases/latest'],
+  );
+  assert.ok(api.requests.every(({ authorization }) => authorization === 'Bearer test-token'));
 });
 
 test('topics decide the group, mods first, and names are sorted', async () => {
@@ -69,14 +73,18 @@ test('every page of the API answer is read', async () => {
   assert.equal(namesIn(html).length, 101);
 });
 
+test('a failed release lookup costs a row its version, not the list its freshness', async () => {
+  const { html } = await buildWith({ repos: [repo('fresh')], failReleases: true });
+  assert.match(html, />fresh<\/a><span class="desc">About fresh<\/span><span class="meta">Rust<\/span>/);
+});
+
 for (const [failure, options] of [
   ['returns no repository', { repos: [] }],
-  ['refuses the releases', { repos: [repo('half-read')], failReleases: true }],
+  ['fails', { failList: true }],
 ]) {
   test(`the committed snapshot is listed when the API ${failure}`, async () => {
     const { html } = await buildWith(options);
-    const expected = snapshot.map(({ name }) => name).filter((name) => !LEADS_AND_HIDDEN.includes(name));
-    assert.ok(expected.length > 0);
-    assert.deepEqual(namesIn(html).sort(), expected.sort());
+    assert.ok(snapshot.length > 0);
+    assert.deepEqual(namesIn(html).sort(), snapshot.map(({ name }) => name).sort());
   });
 }

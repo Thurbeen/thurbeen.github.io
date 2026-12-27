@@ -1,13 +1,5 @@
 [
   {
-    "name": ".github",
-    "url": "https://github.com/Thurbeen/.github",
-    "description": "Thurbeen organization profile",
-    "language": "Shell",
-    "topics": [],
-    "release": null
-  },
-  {
     "name": "agent-observability",
     "url": "https://github.com/Thurbeen/agent-observability",
     "description": "Grafana dashboards, Prometheus rules and an OpenTelemetry quick-start for Fleet and Thurbox",
@@ -112,16 +104,6 @@
     "language": null,
     "topics": [],
     "release": null
-  },
-  {
-    "name": "thurbox",
-    "url": "https://github.com/Thurbeen/thurbox",
-    "description": "Coding agents side by side in one terminal: a TUI you reshape in Lua, on Fleet, a declarative Task engine whose sessions outlive the interface, locally or over ssh",
-    "language": "Rust",
-    "topics": [
-      "thurbox"
-    ],
-    "release": "v3.45.22"
   },
   {
     "name": "thurbox-claude-accounts",
@@ -244,14 +226,6 @@
     "release": "v0.1.0"
   },
   {
-    "name": "thurcast",
-    "url": "https://github.com/Thurbeen/thurcast",
-    "description": "Local text/image to game-ready 3D asset pipeline",
-    "language": "TypeScript",
-    "topics": [],
-    "release": "v0.1.0"
-  },
-  {
     "name": "thurstack",
     "url": "https://github.com/Thurbeen/thurstack",
     "description": "Vendor-neutral software-factory skills for coding agents, with a Fleet plugin that runs them",
@@ -277,13 +251,5 @@
       "thurbox"
     ],
     "release": "v0.43.1"
-  },
-  {
-    "name": "vega",
-    "url": "https://github.com/Thurbeen/vega",
-    "description": "Controller Agent running on top of fleet",
-    "language": "Rust",
-    "topics": [],
-    "release": null
   }
 ]

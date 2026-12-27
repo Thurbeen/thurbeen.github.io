@@ -13,7 +13,7 @@ export async function buildSite({ apiUrl = UNREACHABLE_API, siteUrl = 'https://s
   const output = await mkdtemp(path.join(tmpdir(), 'thurbeen-site-'));
   await run(process.execPath, ['node_modules/@11ty/eleventy/cmd.cjs', `--output=${output}`], {
     cwd: root,
-    env: { PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_API_URL: apiUrl, SITE_URL: siteUrl },
+    env: { PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_API_URL: apiUrl, GITHUB_TOKEN: 'test-token', SITE_URL: siteUrl },
   });
   return {
     output,

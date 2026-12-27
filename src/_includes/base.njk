@@ -24,7 +24,7 @@
 {{ content | safe }}
 </main>
 <footer><div class="wrap">
-<ul class="footlinks">
+<ul class="footlinks" role="list">
 {%- for link in site.footerLinks %}
 <li><a href="{{ link.href }}">{{ link.label }}</a></li>
 {%- endfor %}

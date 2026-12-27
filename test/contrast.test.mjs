@@ -37,3 +37,8 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+test('keyboard focus is outlined and brings the skip link on screen', () => {
+  assert.match(css, /:focus-visible \{ outline: 3px solid var\(--focus\);/);
+  assert.match(css, /\.skip:focus \{ left: 0; \}/);
+});
