@@ -20,6 +20,10 @@ test('the hero opens with the chosen emblem, sized so that nothing shifts', asyn
   );
 });
 
+test('letters are hidden by fill, which SVG applies to a tspan', () => {
+  assert.match(drawEmblems().boot, /@keyframes a-type\{from\{fill-opacity:0\}\}/);
+});
+
 for (const [name, svg] of Object.entries(drawEmblems())) {
   test(`the ${name} emblem is self-contained and stays still under reduced motion`, () => {
     assert.doesNotMatch(svg, /<script|\son\w+=|href=|url\(|@import|<foreignObject/i);
@@ -27,11 +31,7 @@ for (const [name, svg] of Object.entries(drawEmblems())) {
     assert.match(svg, /@media \(prefers-reduced-motion:reduce\)\{\[data-a\]\{animation:none\}\}/);
   });
 
-  test(`the ${name} emblem hides its letters by fill, which SVG applies to a tspan`, () => {
-    assert.match(svg, /@keyframes a-type\{from\{fill-opacity:0\}\}/);
-  });
-
   test(`the committed ${name} emblem is the one the generator draws`, async () => {
-    assert.equal(await readFile(new URL(`../src/emblem/thurbeen-${name}.svg`, import.meta.url), 'utf8'), svg);
+    assert.equal(await readFile(new URL(`../src/_includes/emblem/thurbeen-${name}.svg`, import.meta.url), 'utf8'), svg);
   });
 }

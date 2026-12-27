@@ -52,6 +52,7 @@ for (const page of PAGES) {
     assert.match(html, /<body>\s*<a class="skip" href="#main">/);
     assert.match(html, /<main id="main"/);
     assert.match(html, /<html lang="en">/);
+    for (const list of html.match(/<(?:ul|ol) [^>]*>/g)) assert.match(list, / role="list"/);
   });
 
   test(`${page} weighs less than 50 KB with its styles and images`, async () => {

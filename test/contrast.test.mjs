@@ -38,6 +38,10 @@ for (const theme of ['light', 'dark']) {
   });
 }
 
+test('the emblem fills the column of a phone', () => {
+  assert.match(css, /\.emblem \{[^}]*width: min\(100%, 30rem\); height: auto;/);
+});
+
 test('keyboard focus is outlined and brings the skip link on screen', () => {
   assert.match(css, /:focus-visible \{ outline: 3px solid var\(--focus\);/);
   assert.match(css, /\.skip:focus \{ left: 0; \}/);
