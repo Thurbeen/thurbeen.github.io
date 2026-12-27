@@ -12,11 +12,12 @@ async function releasesIfReadable(name) {
     return await fetchReleases(name);
   } catch (error) {
     warn(`${name} is listed without its release and demo`, error);
-    return [];
+    return null;
   }
 }
 
 async function demoIfAvailable({ name, releases }, file) {
+  if (!releases) return null;
   const video = findDemo(releases, file);
   if (!video && !file) return null;
   try {

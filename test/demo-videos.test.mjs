@@ -42,6 +42,7 @@ test('each lead plays its video from the site, still until asked, and says where
         ]),
       ],
       thurcast: [
+        release('media', '2026-12-10T10:00:00Z', [asset(5, demoFile('thurcast'), '2026-12-10T10:00:00Z', small)]),
         release('media-demo-1', '2026-12-26T10:00:00Z', [asset(3, demoFile('thurcast'), '2026-12-26T10:00:00Z', small)]),
         release('v0.1.0', '2026-12-16T10:00:00Z'),
       ],
@@ -147,6 +148,11 @@ test('a lead whose video is in no release is reported by the build', async () =>
   });
   assert.equal(videosIn(html).length, 0);
   assert.ok(built.log.includes(`::warning::vega is shown without its demo: no release holds ${demoFile('vega')}`));
+});
+
+test('releases that cannot be read are reported once, not as a missing video', async () => {
+  const { built } = await buildWith({ repos: [repo('vega')], failReleases: true });
+  assert.deepEqual(built.log.match(/::warning::vega is \w+/g), ['::warning::vega is listed']);
 });
 
 const projectWithDemo = (name, id) => ({
