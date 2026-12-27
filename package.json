@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "test": "node --test \"test/*.test.mjs\"",
+    "snapshot": "node lib/write-snapshot.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "htmlhint": "1.9.2"
+  }
+}

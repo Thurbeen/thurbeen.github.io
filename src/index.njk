@@ -1,0 +1,46 @@
+---
+layout: base.njk
+---
+<section class="hero"><div class="wrap">
+<p class="prompt" aria-hidden="true">~/<i></i></p>
+<h1>{{ site.headline }}</h1>
+<p class="intro">{{ site.intro }}</p>
+<p class="cta"><a class="btn" href="{{ site.primary.href }}">{{ site.primary.label }}</a><a href="{{ site.secondary.href }}">{{ site.secondary.label }}</a></p>
+</div></section>
+<section id="start" aria-labelledby="h-start"><div class="wrap">
+<h2 id="h-start"><small aria-hidden="true">~/</small>{{ site.leadsTitle | lower }}</h2>
+<p class="lede">{{ site.leadsIntro }}</p>
+<ol class="tree">
+{%- for lead in site.leads %}
+<li><div class="node">
+<h3>{{ lead.name }}</h3>
+<p class="kind">{{ lead.kind }}</p>
+<p>{{ lead.text }}</p>
+<p class="links">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</p>
+</div></li>
+{%- endfor %}
+</ol>
+</div></section>
+<section id="all" aria-labelledby="h-all"><div class="wrap">
+<h2 id="h-all"><small aria-hidden="true">~/</small>{{ site.listTitle | lower }}</h2>
+<p class="lede">{{ site.listIntro }}</p>
+{%- for group in projects %}
+<section class="group" aria-labelledby="g-{{ group.id }}">
+<h3 id="g-{{ group.id }}">{{ group.title }} <span class="count">{{ group.repos.length }}</span></h3>
+<p class="lede">{{ group.intro }}</p>
+<ul class="repos">
+{%- for repo in group.repos %}
+<li><a class="name" href="{{ repo.url }}">{{ repo.name }}</a><span class="desc">{{ repo.description }}</span><span class="meta">{{ repo.language }}{% if repo.language and repo.release %} · {% endif %}{{ repo.release }}</span></li>
+{%- endfor %}
+</ul>
+</section>
+{%- endfor %}
+</div></section>
+<section id="take-part" aria-labelledby="h-part"><div class="wrap">
+<h2 id="h-part"><small aria-hidden="true">~/</small>{{ site.communityTitle | lower }}</h2>
+<ul class="community">
+{%- for item in site.community %}
+<li><h3><a href="{{ item.href }}">{{ item.label }}</a></h3><p>{{ item.text }}</p></li>
+{%- endfor %}
+</ul>
+</div></section>

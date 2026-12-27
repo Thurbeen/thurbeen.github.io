@@ -1,0 +1,130 @@
+{
+  "title": "Thurbeen — open-source tools for running coding agents",
+  "description": "Thurbeen is the GitHub organisation behind thurbox and Fleet: a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
+  "headline": "Open-source tools for running coding agents.",
+  "intro": "Thurbeen is the GitHub organisation behind thurbox and Fleet. It publishes a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
+  "primary": {
+    "label": "Start with thurbox",
+    "href": "https://thurbox.thurbeen.eu/"
+  },
+  "secondary": {
+    "label": "All repositories on GitHub",
+    "href": "https://github.com/Thurbeen"
+  },
+  "leadsTitle": "Start here",
+  "leadsIntro": "Three projects to start with. Each one links to its own site or README.",
+  "leads": [
+    {
+      "name": "thurbox",
+      "kind": "Terminal interface · Rust · MIT",
+      "text": "Coding agents side by side in one terminal: a TUI you reshape in Lua, with sessions that outlive the interface, locally or over ssh. It runs on Fleet, the engine that ships with it: you declare a Task, and Fleet starts the agent session, keeps it running, tracks its pull requests and records the result.",
+      "links": [
+        {
+          "label": "Website",
+          "href": "https://thurbox.thurbeen.eu/"
+        },
+        {
+          "label": "Install",
+          "href": "https://thurbox.thurbeen.eu/docs/installation.html"
+        },
+        {
+          "label": "Fleet",
+          "href": "https://thurbox.thurbeen.eu/#fleet"
+        },
+        {
+          "label": "Source",
+          "href": "https://github.com/Thurbeen/thurbox"
+        }
+      ]
+    },
+    {
+      "name": "thurcast",
+      "kind": "Game-asset workshop · TypeScript · MIT",
+      "text": "Tell your coding agent what your game needs, approve the picture, and get a 3D model you can use. Thurcast runs on your computer: your agent does the work from the chat, and a page in your browser shows every picture, model and version.",
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/Thurbeen/thurcast"
+        }
+      ]
+    },
+    {
+      "name": "vega",
+      "kind": "Mission Control for Fleet · Rust · MIT",
+      "text": "You say what you need. VEGA dispatches each piece of work to a worker Task, follows it, brings you the worker's questions and reports the result. It never does the work itself.",
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/Thurbeen/vega"
+        }
+      ]
+    }
+  ],
+  "listTitle": "Everything else",
+  "listIntro": "Every other public repository of the organisation, read from GitHub when the site is built.",
+  "groups": [
+    {
+      "id": "mods",
+      "title": "thurbox mods",
+      "intro": "Every pane of thurbox is a Lua file you own. These add to it.",
+      "topics": [
+        "thurbox-mods"
+      ]
+    },
+    {
+      "id": "fleet",
+      "title": "Fleet plugins and tools",
+      "intro": "They run on Fleet or read from it.",
+      "topics": [
+        "thurbox-fleet-plugins",
+        "fleet"
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More projects",
+      "intro": "Skills, analysers and starters.",
+      "topics": []
+    }
+  ],
+  "hide": [
+    ".github"
+  ],
+  "communityTitle": "Take part",
+  "community": [
+    {
+      "label": "Discord",
+      "href": "https://discord.gg/fGumcHaxFY",
+      "text": "Questions, ideas and help with a setup."
+    },
+    {
+      "label": "Issues",
+      "href": "https://github.com/Thurbeen",
+      "text": "A bug or a request goes to the issue tracker of the repository it concerns."
+    },
+    {
+      "label": "Write a mod",
+      "href": "https://thurbox.thurbeen.eu/mods.html",
+      "text": "A public repository with the thurbox-mods topic appears in the thurbox gallery and on this page."
+    }
+  ],
+  "footer": "No cookies, no trackers, no third-party requests. This page is static, hosted on GitHub Pages, and its project list is rebuilt from the public GitHub API.",
+  "footerLinks": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Thurbeen"
+    },
+    {
+      "label": "Discord",
+      "href": "https://discord.gg/fGumcHaxFY"
+    },
+    {
+      "label": "thurbox",
+      "href": "https://thurbox.thurbeen.eu/"
+    },
+    {
+      "label": "Source of this site",
+      "href": "https://github.com/Thurbeen/thurbeen.github.io"
+    }
+  ]
+}

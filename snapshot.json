@@ -1,0 +1,289 @@
+[
+  {
+    "name": ".github",
+    "url": "https://github.com/Thurbeen/.github",
+    "description": "Thurbeen organization profile",
+    "language": "Shell",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "agent-observability",
+    "url": "https://github.com/Thurbeen/agent-observability",
+    "description": "Grafana dashboards, Prometheus rules and an OpenTelemetry quick-start for Fleet and Thurbox",
+    "language": "Python",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "agent-playbooks",
+    "url": "https://github.com/Thurbeen/agent-playbooks",
+    "description": "An engine-neutral convention for agent playbooks: multi-stage flows over Agent Skills, in .agents/orchestration/playbooks/",
+    "language": "Python",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "ai-news",
+    "url": "https://github.com/Thurbeen/ai-news",
+    "description": "Self-updating website that summarizes AI news twice daily",
+    "language": "Python",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "fleet-factory",
+    "url": "https://github.com/Thurbeen/fleet-factory",
+    "description": "Software factory on Fleet: ticket board to production and back, as infrastructure as code",
+    "language": "TypeScript",
+    "topics": [
+      "thurbox-fleet-plugins"
+    ],
+    "release": null
+  },
+  {
+    "name": "fleet-reviewer",
+    "url": "https://github.com/Thurbeen/fleet-reviewer",
+    "description": "Fleet plugin: discover open pull and merge requests and start review Tasks",
+    "language": "TypeScript",
+    "topics": [
+      "thurbox-fleet-plugins"
+    ],
+    "release": "v0.3.1"
+  },
+  {
+    "name": "gdcruiser",
+    "url": "https://github.com/Thurbeen/gdcruiser",
+    "description": "Validate and visualize your rules in godot script.",
+    "language": "Python",
+    "topics": [],
+    "release": "v1.8.1"
+  },
+  {
+    "name": "herdr-fleetlens",
+    "url": "https://github.com/Thurbeen/herdr-fleetlens",
+    "description": "Fleet Lens for the Herdr app: browse every Fleet resource kind, and a Fleet Sessions sidebar that wakes paused sessions",
+    "language": "JavaScript",
+    "topics": [
+      "fleet",
+      "herdr-layout",
+      "herdr-mod"
+    ],
+    "release": null
+  },
+  {
+    "name": "homebrew-thurbox",
+    "url": "https://github.com/Thurbeen/homebrew-thurbox",
+    "description": "Homebrew tap for thurbox — brew install thurbeen/thurbox/thurbox",
+    "language": "Ruby",
+    "topics": [
+      "thurbox"
+    ],
+    "release": null
+  },
+  {
+    "name": "publish",
+    "url": "https://github.com/Thurbeen/publish",
+    "description": "An agent skill that gates committed work, publishes it, and attests what it ran",
+    "language": "JavaScript",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "template",
+    "url": "https://github.com/Thurbeen/template",
+    "description": "Template repository for bootstrapping new projects",
+    "language": "Shell",
+    "topics": [],
+    "release": "v0.1.0"
+  },
+  {
+    "name": "thurarch",
+    "url": "https://github.com/Thurbeen/thurarch",
+    "description": "Custom Arch Install script with opiniated config",
+    "language": "Shell",
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "thurbeen.github.io",
+    "url": "https://github.com/Thurbeen/thurbeen.github.io",
+    "description": "The Thurbeen organisation website",
+    "language": null,
+    "topics": [],
+    "release": null
+  },
+  {
+    "name": "thurbox",
+    "url": "https://github.com/Thurbeen/thurbox",
+    "description": "Coding agents side by side in one terminal: a TUI you reshape in Lua, on Fleet, a declarative Task engine whose sessions outlive the interface, locally or over ssh",
+    "language": "Rust",
+    "topics": [
+      "thurbox"
+    ],
+    "release": "v3.45.22"
+  },
+  {
+    "name": "thurbox-claude-accounts",
+    "url": "https://github.com/Thurbeen/thurbox-claude-accounts",
+    "description": "Several Claude Code accounts: login and quota per account, a session on the account you choose, and moving a session between accounts",
+    "language": "Python",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.1.1"
+  },
+  {
+    "name": "thurbox-code-review",
+    "url": "https://github.com/Thurbeen/thurbox-code-review",
+    "description": "A code-review pane for thurbox v2: the diff of a session's worktree against its base branch, reviewable in the TUI",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.4.0"
+  },
+  {
+    "name": "thurbox-contributions",
+    "url": "https://github.com/Thurbeen/thurbox-contributions",
+    "description": "Your contributions across GitHub and GitLab: today, this week and a 12-month daily heatmap, in a thurbox column",
+    "language": "Python",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.4.0"
+  },
+  {
+    "name": "thurbox-doom",
+    "url": "https://github.com/Thurbeen/thurbox-doom",
+    "description": "DOOM as a thurbox v2 pane: a Lua plugin that frames a terminal DOOM port in a session surface",
+    "language": "C",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.8.0"
+  },
+  {
+    "name": "thurbox-fleetlens",
+    "url": "https://github.com/Thurbeen/thurbox-fleetlens",
+    "description": "Fleet Lens: browse Fleet v2 resources in a keyboard-first thurbox float",
+    "language": "Lua",
+    "topics": [
+      "thurbox-mods"
+    ],
+    "release": "v0.1.0"
+  },
+  {
+    "name": "thurbox-info-panel",
+    "url": "https://github.com/Thurbeen/thurbox-info-panel",
+    "description": "Session, git, agent, account quota and system readouts",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.5.2"
+  },
+  {
+    "name": "thurbox-mission-control",
+    "url": "https://github.com/Thurbeen/thurbox-mission-control",
+    "description": "Every session as a live tile: alt+o, three layouts, enter zooms",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.1.2"
+  },
+  {
+    "name": "thurbox-modeline",
+    "url": "https://github.com/Thurbeen/thurbox-modeline",
+    "description": "A one-row modeline: place, branch, diff, session states, agent, machine load and a clock",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.1.0"
+  },
+  {
+    "name": "thurbox-my-prs",
+    "url": "https://github.com/Thurbeen/thurbox-my-prs",
+    "description": "The open pull requests and merge requests you authored, on every GitHub and GitLab host gh and glab are logged into",
+    "language": "Python",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.2.1"
+  },
+  {
+    "name": "thurbox-status-cards",
+    "url": "https://github.com/Thurbeen/thurbox-status-cards",
+    "description": "The session column as cards grouped by what needs you, with the tree one key away",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.1.1"
+  },
+  {
+    "name": "thurbox-zen-rail",
+    "url": "https://github.com/Thurbeen/thurbox-zen-rail",
+    "description": "Swap the hidden session list for a rail of status dots, peek at a session, jump to the one that needs you",
+    "language": "Lua",
+    "topics": [
+      "thurbox",
+      "thurbox-mods"
+    ],
+    "release": "v0.1.0"
+  },
+  {
+    "name": "thurcast",
+    "url": "https://github.com/Thurbeen/thurcast",
+    "description": "Local text/image to game-ready 3D asset pipeline",
+    "language": "TypeScript",
+    "topics": [],
+    "release": "v0.1.0"
+  },
+  {
+    "name": "thurstack",
+    "url": "https://github.com/Thurbeen/thurstack",
+    "description": "Vendor-neutral software-factory skills for coding agents, with a Fleet plugin that runs them",
+    "language": "TypeScript",
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "coding-agents",
+      "fleet",
+      "skills",
+      "software-factory",
+      "thurbox-fleet-plugins"
+    ],
+    "release": "v0.22.0"
+  },
+  {
+    "name": "thurview",
+    "url": "https://github.com/Thurbeen/thurview",
+    "description": "Guided, evidence-anchored reviews of agent-written code, read and answered in the browser",
+    "language": "TypeScript",
+    "topics": [
+      "thurbox"
+    ],
+    "release": "v0.43.1"
+  },
+  {
+    "name": "vega",
+    "url": "https://github.com/Thurbeen/vega",
+    "description": "Controller Agent running on top of fleet",
+    "language": "Rust",
+    "topics": [],
+    "release": null
+  }
+]

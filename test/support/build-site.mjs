@@ -1,0 +1,23 @@
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const root = path.resolve(import.meta.dirname, '../..');
+
+export const UNREACHABLE_API = 'http://127.0.0.1:1';
+
+export async function buildSite({ apiUrl = UNREACHABLE_API, siteUrl = 'https://site.test' } = {}) {
+  const output = await mkdtemp(path.join(tmpdir(), 'thurbeen-site-'));
+  await run(process.execPath, ['node_modules/@11ty/eleventy/cmd.cjs', `--output=${output}`], {
+    cwd: root,
+    env: { PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_API_URL: apiUrl, SITE_URL: siteUrl },
+  });
+  return {
+    output,
+    read: (name) => readFile(path.join(output, name), 'utf8'),
+    remove: () => rm(output, { recursive: true }),
+  };
+}
