@@ -95,7 +95,10 @@ test('the vignette darkens the background and never the text', () => {
 });
 
 test('nothing animates on the page itself', () => {
-  assert.doesNotMatch(css, /@keyframes|animation:/);
+  const inViewFlag = '@keyframes in-view { 0%, 100% { --in-view: yes; } }';
+  const flagOnLeads = '.lead h3 { animation: in-view linear;';
+  assert.ok(css.includes(inViewFlag) && css.includes(flagOnLeads));
+  assert.doesNotMatch(css.replace(inViewFlag, '').replace(flagOnLeads, ''), /@keyframes|animation:/);
 });
 
 test('the emblem fills the column of a phone', () => {

@@ -45,6 +45,8 @@
     },
     {
       "name": "thurcast",
+      "logo": "thurcast-mark.svg",
+      "logoInView": "thurcast-mark-turntable.svg",
       "kind": "Game-asset workshop · TypeScript · MIT",
       "text": "Tell your coding agent what your game needs, approve the picture, and get a 3D model you can use. Thurcast runs on your computer: your agent does the work from the chat, and a page in your browser shows every picture, model and version.",
       "links": [

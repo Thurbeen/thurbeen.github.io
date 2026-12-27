@@ -33,10 +33,20 @@ test('a lead shows its logo beside its name, and a lead without one shows none',
   const html = await built.read('index.html');
   const leads = html.match(/<li class="lead">.*?<\/li>/gs);
   site.leads.forEach((lead, i) => {
-    const logo = lead.logo ? `<img class="mark" src="/logo/${lead.logo}" width="64" height="64" alt="">` : '';
+    const inView = lead.logoInView ? ` style="--logo-in-view:url(/logo/${lead.logoInView})"` : '';
+    const logo = lead.logo ? `<img class="mark" src="/logo/${lead.logo}" width="64" height="64" alt=""${inView}>` : '';
     assert.ok(leads[i].includes(`<h3>${logo}${lead.name}</h3>`), lead.name);
   });
   assert.equal(site.leads[0].logo, 'thurbox-mark-boot.svg');
+});
+
+test('the Thurcast lead rests on the still logo and plays the animated one', async () => {
+  const lead = site.leads.find(({ name }) => name === 'thurcast');
+  const still = await built.read(`logo/${lead.logo}`);
+  const animated = await built.read(`logo/${lead.logoInView}`);
+  assert.doesNotMatch(still, /data-a/);
+  assert.doesNotMatch(animated, /<script|\son\w+=|href=|url\(|@import|<foreignObject|infinite/i);
+  assert.match(animated, /@media \(prefers-reduced-motion:reduce\)\{\[data-a\]\{animation:none\}\}/);
 });
 
 test('the page for a wrong address opens with the mark alone', async () => {
