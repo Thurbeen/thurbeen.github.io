@@ -122,6 +122,12 @@ test('one control stops everything that moves by itself, without a script', asyn
   assert.match(served, /@media \(prefers-reduced-motion: reduce\) \{\s*\.motion \{ display: none; \}/);
 });
 
+test('a page without the control has no endless motion, and no browser shows a control that does nothing', async () => {
+  assert.doesNotMatch(await built.read('404.html'), /pause-motion|hero-cursor|terminal-header/);
+  assert.match(served, /:root:not\(:has\(#pause-motion\)\) \.hero h1 \{ animation: none; \}/);
+  assert.match(served, /@supports not selector\(:has\(\*\)\) \{\s*\.motion \{ display: none; \}/);
+});
+
 test('nothing in the page follows the scroll position frame by frame', () => {
   assert.doesNotMatch(served, /animation-timeline/);
 });

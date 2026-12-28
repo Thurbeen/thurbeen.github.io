@@ -16,13 +16,17 @@ body::before { z-index: -1; }
   text-shadow: var(--glow-red-type);
   text-transform: uppercase;
 }
-.mark { flex: none; height: 1em; overflow: hidden; font-size: 64px; line-height: 0; }
-.film { display: block; width: 1em; max-width: none; height: auto; }
+.mark { flex: none; height: 64px; overflow: hidden; line-height: 0; }
+.film { display: block; width: 64px; max-width: none; height: auto; font-size: 80px; }
 .film.is-away { animation-play-state: paused; }
 .motion { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; margin-top: var(--space-sm); color: var(--text-secondary); font-size: var(--text-sm); cursor: pointer; }
 .motion input { width: 1.25rem; height: 1.25rem; accent-color: var(--green); }
 :root:has(#pause-motion:checked) *, :root:has(#pause-motion:checked) *::before, :root:has(#pause-motion:checked) *::after { animation-play-state: paused !important; }
+:root:not(:has(#pause-motion)) .hero h1 { animation: none; }
 @media (prefers-reduced-motion: reduce) {
+  .motion { display: none; }
+}
+@supports not selector(:has(*)) {
   .motion { display: none; }
 }
 
