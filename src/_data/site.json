@@ -40,21 +40,13 @@
       ],
       "demo": {
         "file": "thurbox-trailer.mp4",
-        "text": "One request turns a boring game into an exciting one: three Claude Code agents build it, one asks a question, and a review note becomes a commit. Real agents, one run, sped up where the clock says so. The starting game and its question were prepared for the video, a script plays the finished game, and camera and titles were added.",
+        "text": "One request turns a boring game into an exciting one. Three Claude Code agents each open a pull request, and pause when they have nothing to do. When one is merged, another conflicts: Fleet wakes its agent, and the agent fixes it. Real agents, one run recorded in two parts, sped up where the clock says so. The starting game and its rules were prepared for the video, agents pause after 2 minutes instead of 30, a script plays the finished game, and camera and titles were added.",
         "notice": {
-          "text": "This video shows custom mods, which a plain install does not have.",
+          "text": "One scene shows a custom mod, which a plain install does not have.",
           "links": [
             {
               "label": "Mission Control",
               "href": "https://github.com/Thurbeen/thurbox-mission-control"
-            },
-            {
-              "label": "Code Review",
-              "href": "https://github.com/Thurbeen/thurbox-code-review"
-            },
-            {
-              "label": "Status Cards",
-              "href": "https://github.com/Thurbeen/thurbox-status-cards"
             }
           ]
         }
