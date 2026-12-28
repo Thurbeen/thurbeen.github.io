@@ -8,6 +8,7 @@ export default function (config) {
     'src/thurbox/assets': 'assets',
     'src/font-licences': 'assets/fonts',
     'src/thurbox/js': 'js',
+    'src/thurbox/LICENSE': 'js/LICENSE.txt',
     'src/site.js': 'js/site.js',
   });
   config.addWatchTarget('src/**/*.css');

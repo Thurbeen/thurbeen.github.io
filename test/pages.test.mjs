@@ -35,6 +35,7 @@ test('the site is two pages, their styles, scripts, fonts with their licences, a
     'css/site.css',
     'index.html',
     'js',
+    'js/LICENSE.txt',
     'js/main.js',
     'js/site.js',
     'mark.svg',

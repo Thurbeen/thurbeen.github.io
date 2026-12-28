@@ -57,6 +57,10 @@ details .demo { max-width: 50rem; margin-top: var(--space-md); }
 
 @media (max-width: 639px) {
   .hero-ctas .btn { line-height: 1.5; text-align: center; }
+  .nav-links.open { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; }
+}
+@media (scripting: none) {
+  .nav { background: var(--bg-nav); }
 }
 @media (scripting: none) and (max-width: 639px) {
   .hamburger { display: none; }
