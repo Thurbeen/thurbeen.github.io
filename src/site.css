@@ -16,14 +16,14 @@ body::before { z-index: -1; }
   text-shadow: var(--glow-red-type);
   text-transform: uppercase;
 }
-.lead picture { display: contents; }
-.lead source { display: none; }
-@keyframes in-view { 0%, 100% { --in-view: yes; } }
-@supports (animation-timeline: view()) {
-  .lead h3 { animation: in-view linear; animation-timeline: view(0px); }
-  @container not style(--in-view: yes) {
-    .mark[style] { content: var(--still); }
-  }
+.mark { flex: none; height: 1em; overflow: hidden; font-size: 64px; line-height: 0; }
+.film { display: block; width: 1em; max-width: none; height: auto; }
+.film.is-away { animation-play-state: paused; }
+.motion { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; margin-top: var(--space-sm); color: var(--text-secondary); font-size: var(--text-sm); cursor: pointer; }
+.motion input { width: 1.25rem; height: 1.25rem; accent-color: var(--green); }
+:root:has(#pause-motion:checked) *, :root:has(#pause-motion:checked) *::before, :root:has(#pause-motion:checked) *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .motion { display: none; }
 }
 
 .terminal-frame.is-live:not(:hover)::after { animation-play-state: paused; }

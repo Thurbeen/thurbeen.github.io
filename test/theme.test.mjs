@@ -81,7 +81,7 @@ test('no text waits for a font, and each font has its licence', async () => {
 });
 
 test('the rules that wait for a script or a click are served', () => {
-  for (const awaited of ['.nav.scrolled', '.nav-links.open', '.is-revealed', '.back-to-top.visible', 'details[open]', '.mark[style]', '.visually-hidden']) {
+  for (const awaited of ['.nav.scrolled', '.nav-links.open', '.is-revealed', '.back-to-top.visible', 'details[open]', '.film.is-away', '.visually-hidden']) {
     assert.ok(served.includes(awaited), awaited);
   }
 });
@@ -114,11 +114,16 @@ test('the menu is open on a phone that runs no script', () => {
   assert.match(served, /@media \(scripting: none\) and \(max-width: 639px\) \{\s*\.hamburger \{ display: none; \}/);
 });
 
-test('a logo rests only out of view, and only where the browser can tell', () => {
-  assert.match(
-    served,
-    /@supports \(animation-timeline: view\(\)\) \{\s*\.lead h3 \{ animation: in-view linear; animation-timeline: view\(0px\); \}\s*@container not style\(--in-view: yes\) \{\s*\.mark\[style\] \{ content: var\(--still\); \}/,
-  );
+test('one control stops everything that moves by itself, without a script', async () => {
+  const html = await built.read('index.html');
+  assert.match(html, /<label class="motion"><input type="checkbox" id="pause-motion"> Pause animations<\/label>/);
+  assert.ok(html.indexOf('id="pause-motion"') < html.indexOf('class="film'));
+  assert.match(served, /:root:has\(#pause-motion:checked\) \*,[^{]*\{ animation-play-state: paused !important; \}/);
+  assert.match(served, /@media \(prefers-reduced-motion: reduce\) \{\s*\.motion \{ display: none; \}/);
+});
+
+test('nothing in the page follows the scroll position frame by frame', () => {
+  assert.doesNotMatch(served, /animation-timeline/);
 });
 
 test('a resting page redraws no video frame', () => {

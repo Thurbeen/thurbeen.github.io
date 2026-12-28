@@ -23,8 +23,7 @@ npm run thurbox   # refresh src/thurbox from the thurbox website
 | The demo videos | The releases of each project, read at each build |
 | The look: styles, script, fonts | `src/thurbox`: unedited files of the [thurbox website](https://github.com/Thurbeen/thurbox/tree/main/website). `SOURCE.txt` names their commit, and `npm run thurbox` refreshes them |
 | What this site adds to that look or changes in it | `src/site.css` and `src/site.js` |
-| The moving logo of a leading project | `logoLoop` of the lead in `src/_data/site.json`: an endless SVG in `src/logo`, drawn by `lib/loops.mjs` |
-| The same logo at rest | `logo` of the lead: shown when the reader asks for reduced motion and, in browsers with scroll timelines, while the lead is out of view |
+| The moving logo of a leading project | `src/logo/<name>-film.svg`: its pictures one under the other, drawn by `lib/films.mjs`, which also writes the styles that show them one at a time. The first picture is the still logo, shown when the reader asks for reduced motion |
 | The thurbox logo | `website/assets/logo-mark.svg` of [thurbox](https://github.com/Thurbeen/thurbox), copied to `src/logo/thurbox-mark.svg` |
 | The Thurcast logo | `brand/icon.svg` and `brand/icon-animated.svg` of [thurcast](https://github.com/Thurbeen/thurcast), copied to `src/logo` |
 | The VEGA logo | `brand/vega-mark.svg` and `brand/vega-mark-animated.svg` of [vega](https://github.com/Thurbeen/vega), copied to `src/logo` |

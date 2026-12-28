@@ -8,7 +8,7 @@ import { buildSite } from './support/build-site.mjs';
 const PAGES = ['index.html', '404.html'];
 const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
 const SHARED = ['/css/site.css', '/assets/fonts/press-start-2p-400.woff2', '/assets/fonts/jetbrains-mono-400.woff2', '/js/site.js', '/js/main.js'];
-const LEAD_LOGOS = content.leads.flatMap(({ logo, logoLoop }) => [`/logo/${logo}`, `/logo/${logoLoop}`]);
+const LEAD_LOGOS = content.leads.map(({ name }) => `/logo/${name}-film.svg`);
 const IMAGES = {
   'index.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg', ...LEAD_LOGOS],
   '404.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg'],
@@ -52,10 +52,30 @@ test('the only scripts are the site\'s own and the thurbox one, unedited, with i
   assert.equal(await site.read('js/main.js'), await readFile(new URL('../src/thurbox/js/main.js', import.meta.url), 'utf8'));
 });
 
+async function runSiteScript(elements) {
+  let report;
+  class IntersectionObserver {
+    constructor(callback) { report = callback; }
+    observe() {}
+  }
+  new Function('document', 'IntersectionObserver', await site.read('js/site.js'))({ querySelectorAll: (selector) => elements[selector] ?? [] }, IntersectionObserver);
+  return report;
+}
+
 test('the thurbox script cannot start a video', async () => {
   const video = { play: () => assert.fail('a video started by itself') };
-  new Function('document', await site.read('js/site.js'))({ querySelectorAll: () => [video] });
+  await runSiteScript({ video: [video] });
   assert.equal(video.play(), undefined);
+});
+
+test('a logo rests while it is out of view', async () => {
+  const classes = new Set();
+  const target = { firstElementChild: { classList: { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)) } } };
+  const report = await runSiteScript({ '.mark': [target] });
+  report([{ target, isIntersecting: false }]);
+  assert.deepEqual([...classes], ['is-away']);
+  report([{ target, isIntersecting: true }]);
+  assert.deepEqual([...classes], []);
 });
 
 for (const page of PAGES) {

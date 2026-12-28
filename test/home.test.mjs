@@ -17,7 +17,7 @@ test('the headline is the only h1', () => {
 
 test('thurbox, thurcast and vega lead, in that order, with their links', () => {
   const start = html.slice(html.indexOf('id="start"'), html.indexOf('id="all"'));
-  assert.deepEqual([...start.matchAll(/<h3>(?:<picture>.*?<\/picture>)?(.*?)<\/h3>/g)].map(([, name]) => name), ['thurbox', 'thurcast', 'vega']);
+  assert.deepEqual([...start.matchAll(/<h3>(?:<span class="mark">.*?<\/span>)?(.*?)<\/h3>/g)].map(([, name]) => name), ['thurbox', 'thurcast', 'vega']);
   assert.deepEqual([...start.matchAll(/<a href="(.*?)">(.*?) &rarr;<\/a>/g)].map(([, href, label]) => [label, href]), [
     ['Website', 'https://thurbox.thurbeen.eu/'],
     ['Install', 'https://thurbox.thurbeen.eu/docs/installation.html'],

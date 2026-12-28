@@ -13,6 +13,7 @@ layout: base.njk
 <p class="section-eyebrow">{{ site.leadsEyebrow }}</p>
 <h2 id="h-start">{{ site.leadsTitle }}</h2>
 <p class="showcase__lede">{{ site.leadsIntro }}</p>
+<label class="motion"><input type="checkbox" id="pause-motion"> {{ site.pauseMotion }}</label>
 </div></div>
 <ol class="leads" role="list">
 {%- for lead in site.leads %}
@@ -20,7 +21,7 @@ layout: base.njk
 <div class="section product{% if loop.index is even %} product--alt{% endif %}"><div class="container"><div class="product__grid" data-reveal>
 <div class="product__text">
 <p class="section-eyebrow">{{ lead.kind }}</p>
-<h3><picture><source media="(prefers-reduced-motion: reduce)" srcset="/logo/{{ lead.logo }}"><img class="mark" src="/logo/{{ lead.logoLoop }}" width="64" height="64" alt="" style="--still:url(/logo/{{ lead.logo }})"></picture>{{ lead.name }}</h3>
+<h3><span class="mark"><img class="film film-{{ lead.name }}" src="/logo/{{ lead.name }}-film.svg" alt=""></span>{{ lead.name }}</h3>
 <p class="product__lede">{{ lead.text }}</p>
 <p class="product__more">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }} &rarr;</a>{% endfor %}</p>
 </div>
