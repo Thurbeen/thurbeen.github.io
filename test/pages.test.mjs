@@ -10,8 +10,8 @@ const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
 const SHARED = ['/css/site.css', '/assets/fonts/press-start-2p-400.woff2', '/assets/fonts/jetbrains-mono-400.woff2', '/js/site.js', '/js/main.js'];
 const LEAD_LOGOS = content.leads.map(({ name }) => `/logo/${name}-film.svg`);
 const IMAGES = {
-  'index.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg', ...LEAD_LOGOS],
-  '404.html': ['/mark.svg', '/logo/thurbeen-mark-boot.svg'],
+  'index.html': ['/mark.svg', '/logo/thurbeen-mark.svg', '/logo/thurbeen-mark-boot.svg', ...LEAD_LOGOS],
+  '404.html': ['/mark.svg', '/logo/thurbeen-mark.svg', '/logo/thurbeen-mark-boot.svg'],
 };
 const MAX_PAGE_BYTES = 50 * 1024;
 

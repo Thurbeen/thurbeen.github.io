@@ -9,7 +9,7 @@ npm run dev       # serve the site locally and rebuild on change
 npm test          # build the site against a fake GitHub API and check the pages
 npm run build     # write the site to _site/
 npm run snapshot  # refresh snapshot.json from GitHub
-npm run logos     # redraw the moving logos in src/logo
+npm run logos     # redraw the logos that this site draws in src/logo
 npm run thurbox   # refresh src/thurbox from the thurbox website
 ```
 
@@ -27,7 +27,9 @@ npm run thurbox   # refresh src/thurbox from the thurbox website
 | The thurbox logo | `website/assets/logo-mark.svg` of [thurbox](https://github.com/Thurbeen/thurbox), copied to `src/logo/thurbox-mark.svg` |
 | The Thurcast logo | `brand/icon.svg` and `brand/icon-animated.svg` of [thurcast](https://github.com/Thurbeen/thurcast), copied to `src/logo` |
 | The VEGA logo | `brand/vega-mark.svg` and `brand/vega-mark-animated.svg` of [vega](https://github.com/Thurbeen/vega), copied to `src/logo` |
-| The Thurbeen logo that draws itself | `src/logo/thurbeen-mark-boot.svg`, drawn by `lib/boot.mjs` |
+| The Thurbeen logo on the pages | `src/logo/thurbeen-mark.svg`, drawn by `lib/marks.mjs`, and `src/logo/thurbeen-mark-boot.svg`, which draws itself, by `lib/boot.mjs` |
+| The browser tab icon | `src/mark.svg`, which keeps its dark plate, as the thurbox one does |
+| Logos without a plate, and their colours on a light and a dark page | `lib/marks.mjs`, from the copies in `src/logo` and `src/mark.svg` |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics
 choose its group: `thurbox-mods`, then `thurbox-fleet-plugins` or `fleet`, otherwise "More
