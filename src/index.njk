@@ -29,7 +29,7 @@ layout: base.njk
 {%- if demo %}
 <figure class="demo product__media">
 {{ player(lead.name, demo) }}
-<figcaption>{{ lead.demo.text }} <span class="origin">{{ demo.origin }}</span></figcaption>
+<figcaption>{% if lead.demo.notice %}<strong>{{ lead.demo.notice.text }}</strong> Install it separately: {% for link in lead.demo.notice.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.<br>{% endif %}{{ lead.demo.text }} <span class="origin">{{ demo.origin }}</span></figcaption>
 </figure>
 {%- endif %}
 </div></div></div>

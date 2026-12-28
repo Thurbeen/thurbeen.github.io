@@ -40,8 +40,17 @@
         }
       ],
       "demo": {
-        "file": "thurbox-showcase.mp4",
-        "text": "Many agents on one screen, a Task from a brief, a Question answered, child Tasks with their results, sessions that keep running after you quit, and live theme previews. The agents in the recording are scripted stand-ins."
+        "file": "thurbox-trailer.mp4",
+        "text": "One request turns a boring game into an exciting one. Three Claude Code agents each open a pull request, and pause when they have nothing to do. When one is merged, another conflicts: Fleet wakes its agent, and the agent fixes it. Real agents, one run recorded in two parts, sped up where the clock says so. The starting game and its rules were prepared for the video, agents pause after 2 minutes instead of 30, a script plays the finished game, and camera and titles were added.",
+        "notice": {
+          "text": "One scene shows a custom mod, which a plain install does not have.",
+          "links": [
+            {
+              "label": "Mission Control",
+              "href": "https://github.com/Thurbeen/thurbox-mission-control"
+            }
+          ]
+        }
       }
     },
     {

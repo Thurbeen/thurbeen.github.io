@@ -75,6 +75,9 @@ test('each lead plays its video from the site, still until asked, and says where
     assert.ok(lead.replaceAll('&#39;', "'").includes(demo.text));
     assert.ok(lead.includes(origins[name]), origins[name]);
   }
+  const caption = leadIn(html, 'thurbox').match(/<figcaption>[\s\S]*<\/figcaption>/)[0];
+  assert.match(caption, /<strong>One scene shows a custom mod, which a plain install does not have\.<\/strong>/);
+  assert.deepEqual(caption.match(/href="[^"]*"/g), ['href="https://github.com/Thurbeen/thurbox-mission-control"']);
   assert.equal((await readdir(path.join(built.output, 'media'))).length, 6);
 });
 
