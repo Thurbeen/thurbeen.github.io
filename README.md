@@ -9,7 +9,7 @@ npm run dev       # serve the site locally and rebuild on change
 npm test          # build the site against a fake GitHub API and check the pages
 npm run build     # write the site to _site/
 npm run snapshot  # refresh snapshot.json from GitHub
-npm run logos     # redraw the moving logos in src/logo
+npm run logos     # redraw the logos that this site draws in src/logo
 npm run thurbox   # refresh src/thurbox from the thurbox website
 ```
 

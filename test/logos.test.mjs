@@ -138,10 +138,28 @@ test('the Thurcast box is dark inside, as the thurbox one', () => {
   assert.match(marks.thurcast, /<rect x="10\.5" y="5\.5" width="43" height="31" rx="8" fill="#1a080a"/);
 });
 
-test('the thurbox mark keeps every shape of the thurbox website', async () => {
-  const shapes = (text) => text.replace(/ class="line"/g, '').replace(/#[0-9a-f]{6}/g, '');
-  const source = await readFile(new URL('../src/logo/thurbox-mark.svg', import.meta.url), 'utf8');
-  assert.equal(shapes(marks.thurbox), shapes(source.slice(source.indexOf('>') + 1, source.lastIndexOf('</svg>')).trim()));
+const PLATE = /<rect (?:width="64" height="64"|x="\.75" y="\.75")[^>]*\/>/;
+const shapesOf = (text) =>
+  text
+    .replace(PLATE, '')
+    .replace(' transform="translate(0 1)"', '')
+    .replace(/ class="\w+"/g, '')
+    .replace(/#[0-9a-f]{6}/g, '')
+    .replace(/(<rect x="10\.5"[^>]*fill=")none"/, '$1"')
+    .trim();
+const sources = { thurbeen: 'mark.svg', thurbox: 'logo/thurbox-mark.svg', thurcast: 'logo/thurcast-mark.svg', vega: 'logo/vega-mark.svg' };
+
+for (const [name, file] of Object.entries(sources)) {
+  test(`the ${name} mark keeps every shape of its source`, async () => {
+    const source = await readFile(new URL(`../src/${file}`, import.meta.url), 'utf8');
+    assert.equal(shapesOf(marks[name]), shapesOf(source.slice(source.indexOf('>') + 1, source.lastIndexOf('</svg>'))));
+  });
+}
+
+test('the prompt of the Thurbeen mark stands on ink, also while the mark draws itself', () => {
+  for (const mark of [marks.thurbeen, drawBoot()['thurbeen-mark-boot.svg']]) {
+    assert.ok(mark.includes(`<rect x="6" y="7" width="52" height="27" rx="8" fill="${INK}"/>`));
+  }
 });
 
 const boot = Object.entries(drawBoot());
@@ -157,6 +175,16 @@ for (const [file, svg] of drawings) {
   test(`${file} is self-contained`, () => {
     assert.doesNotMatch(svg, /<script|\son\w+=|href="[^#]|url\(|@import|<foreignObject/i);
     assert.deepEqual(svg.match(/https?:\/\/[^"]*/g), ['http://www.w3.org/2000/svg']);
+  });
+
+  test(`${file} takes its free colours from the theme`, () => {
+    const [, dark] = svg.match(/@media \(prefers-color-scheme:dark\)\{((?:\.\w+\{[^}]*\})+)\}/);
+    const parts = [...new Set([...svg.matchAll(/ class="(\w+)"/g)].map(([, part]) => part))];
+    assert.ok(parts.includes('line'));
+    for (const part of parts) {
+      const [, paint] = svg.match(new RegExp(` class="${part}" (stroke|fill)="${FREE_COLOURS[part].light}"`));
+      assert.ok(dark.includes(`.${part}{${paint}:${FREE_COLOURS[part].dark}}`), part);
+    }
   });
 
   test(`${file} is the one the generator draws`, async () => {
