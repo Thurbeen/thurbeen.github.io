@@ -99,7 +99,7 @@ test('a listed project shows a closed demo when its latest or a media release ho
     ['media-only', 'Uploaded 2 December 2026.'],
   ]) {
     const row = rowOf(html, name);
-    assert.match(row, /<details>\s*<summary>Demo<span class="visually-hidden"> of [\w-]+<\/span><\/summary>/);
+    assert.match(row, /<details>\s*<summary class="btn btn-secondary">Demo<span class="visually-hidden"> of [\w-]+<\/span><\/summary>/);
     assert.equal(videosIn(row).length, 1);
     assert.equal(attribute(videosIn(row)[0], 'preload'), 'none');
     assert.ok(row.includes(origin));

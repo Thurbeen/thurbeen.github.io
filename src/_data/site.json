@@ -1,9 +1,9 @@
 {
   "title": "Thurbeen — open-source tools for running coding agents",
   "description": "Thurbeen is the GitHub organisation behind thurbox and Fleet: a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
-  "emblem": "boot",
-  "headline": "Open-source tools for running coding agents.",
-  "intro": "Thurbeen is the GitHub organisation behind thurbox and Fleet. It publishes a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
+  "headline": "Open-source tools for",
+  "headlinePhrase": "running coding agents.",
+  "intro": "Thurbeen is the GitHub organisation behind <strong>thurbox</strong> and <strong>Fleet</strong>. It publishes a terminal interface for coding agents, the engine under it, and the skills, mods and plugins around them.",
   "primary": {
     "label": "Start with thurbox",
     "href": "https://thurbox.thurbeen.eu/"
@@ -12,12 +12,13 @@
     "label": "All repositories on GitHub",
     "href": "https://github.com/Thurbeen"
   },
+  "leadsEyebrow": "The products",
   "leadsTitle": "Start here",
   "leadsIntro": "Three projects to start with. Each one links to its own site or README.",
+  "pauseMotion": "Pause animations",
   "leads": [
     {
       "name": "thurbox",
-      "logo": "thurbox-mark-boot.svg",
       "kind": "Terminal interface · Rust · MIT",
       "text": "Coding agents side by side in one terminal: a TUI you reshape in Lua, with sessions that outlive the interface, locally or over ssh. It runs on Fleet, the engine that ships with it: you declare a Task, and Fleet starts the agent session, keeps it running, tracks its pull requests and records the result.",
       "links": [
@@ -54,8 +55,6 @@
     },
     {
       "name": "thurcast",
-      "logo": "thurcast-mark.svg",
-      "logoInView": "thurcast-mark-turntable.svg",
       "kind": "Game-asset workshop · TypeScript · MIT",
       "text": "Tell your coding agent what your game needs, approve the picture, and get a 3D model you can use. Thurcast runs on your computer: your agent does the work from the chat, and a page in your browser shows every picture, model and version.",
       "links": [
@@ -71,8 +70,6 @@
     },
     {
       "name": "vega",
-      "logo": "vega-mark.svg",
-      "logoInView": "vega-mark-animated.svg",
       "kind": "Mission Control for Fleet · Rust · MIT",
       "text": "You say what you need. VEGA dispatches each piece of work to a worker Task, follows it, brings you the worker's questions and reports the result. It never does the work itself.",
       "links": [
@@ -87,6 +84,7 @@
       }
     }
   ],
+  "listEyebrow": "All repositories",
   "listTitle": "Everything else",
   "listIntro": "Every other public repository of the organisation, read from GitHub when the site is built.",
   "groups": [
@@ -118,6 +116,7 @@
     ".github",
     "thurbeen.github.io"
   ],
+  "communityEyebrow": "Community",
   "communityTitle": "Take part",
   "community": [
     {
