@@ -2,48 +2,57 @@
 layout: base.njk
 ---
 {% from "demo.njk" import player %}
-<section class="hero"><div class="wrap">
-<img class="emblem" src="/emblem/thurbeen-{{ site.emblem }}.svg" width="286" height="70" alt="Thurbeen logo" decoding="async">
-<h1>{{ site.headline }}</h1>
-<p class="intro">{{ site.intro }}</p>
-<p class="cta"><a class="btn btn-primary" href="{{ site.primary.href }}">{{ site.primary.label }}</a><a class="btn" href="{{ site.secondary.href }}">{{ site.secondary.label }}</a></p>
+<section class="hero section"><div class="container">
+{% include "hero-mark.njk" %}
+<h1>{{ site.headline }} <span class="hero-headline-phrase">{{ site.headlinePhrase }}</span></h1>
+<p class="subtitle">{{ site.intro | safe }}<span class="hero-cursor" aria-hidden="true"></span></p>
+<div class="hero-ctas"><a class="btn btn-primary" href="{{ site.primary.href }}">{{ site.primary.label }}</a><a class="btn btn-secondary" href="{{ site.secondary.href }}">{{ site.secondary.label }}</a></div>
 </div></section>
-<section class="band" id="start" aria-labelledby="h-start"><div class="wrap">
+<section class="section showcase" id="start" aria-labelledby="h-start">
+<div class="container"><div class="showcase__head" data-reveal>
+<p class="section-eyebrow">{{ site.leadsEyebrow }}</p>
 <h2 id="h-start">{{ site.leadsTitle }}</h2>
-<p class="lede">{{ site.leadsIntro }}</p>
+<p class="showcase__lede">{{ site.leadsIntro }}</p>
+<label class="motion"><input type="checkbox" id="pause-motion"> {{ site.pauseMotion }}</label>
+</div></div>
 <ol class="leads" role="list">
 {%- for lead in site.leads %}
 <li class="lead">
-<div class="lead-text">
-<h3>{% if lead.logo %}<img class="mark" src="/logo/{{ lead.logo }}" width="64" height="64" alt=""{% if lead.logoInView %} style="--logo:url(/logo/{{ lead.logo }});--logo-in-view:url(/logo/{{ lead.logoInView }})"{% endif %}>{% endif %}{{ lead.name }}</h3>
-<p class="kind">{{ lead.kind }}</p>
-<p>{{ lead.text }}</p>
-<p class="links">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</p>
+<div class="section product{% if loop.index is even %} product--alt{% endif %}"><div class="container"><div class="product__grid" data-reveal>
+<div class="product__text">
+<p class="section-eyebrow">{{ lead.kind }}</p>
+<h3><span class="mark"><img class="film film-{{ lead.name }}" src="/logo/{{ lead.name }}-film.svg" alt=""></span>{{ lead.name }}</h3>
+<p class="product__lede">{{ lead.text }}</p>
+<p class="product__more">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }} &rarr;</a>{% endfor %}</p>
 </div>
 {%- set demo = catalog.demos[lead.name] %}
 {%- if demo %}
-<figure class="demo">
+<figure class="demo product__media">
 {{ player(lead.name, demo) }}
 <figcaption>{{ lead.demo.text }} <span class="origin">{{ demo.origin }}</span></figcaption>
 </figure>
 {%- endif %}
+</div></div></div>
 </li>
 {%- endfor %}
 </ol>
-</div></section>
-<section class="band" id="all" aria-labelledby="h-all"><div class="wrap">
+</section>
+<section class="section product" id="all" aria-labelledby="h-all"><div class="container">
+<div data-reveal>
+<p class="section-eyebrow">{{ site.listEyebrow }}</p>
 <h2 id="h-all">{{ site.listTitle }}</h2>
-<p class="lede">{{ site.listIntro }}</p>
+<p class="product__lede">{{ site.listIntro }}</p>
+</div>
 {%- for group in catalog.groups %}
-<section class="group" aria-labelledby="g-{{ group.id }}">
+<section class="plugin-strip" aria-labelledby="g-{{ group.id }}">
 <h3 id="g-{{ group.id }}">{{ group.title }} <span class="count">{{ group.repos.length }}</span></h3>
-<p class="lede">{{ group.intro }}</p>
-<ul class="repos" role="list">
+<p>{{ group.intro }}</p>
+<ul class="plugin-strip__list" role="list">
 {%- for repo in group.repos %}
 <li><a class="name" href="{{ repo.url }}">{{ repo.name }}</a><span class="desc">{{ repo.description }}</span><span class="meta">{{ repo.language }}{% if repo.language and repo.release %} · {% endif %}{{ repo.release }}</span>
 {%- if repo.demo %}
-<details><summary>Demo<span class="visually-hidden"> of {{ repo.name }}</span></summary>
-<figure class="demo">
+<details><summary class="btn btn-secondary">Demo<span class="visually-hidden"> of {{ repo.name }}</span></summary>
+<figure class="demo product__media">
 {{ player(repo.name, repo.demo) }}
 <figcaption class="origin">{{ repo.demo.origin }}</figcaption>
 </figure></details>
@@ -53,11 +62,15 @@ layout: base.njk
 </section>
 {%- endfor %}
 </div></section>
-<section class="band" id="take-part" aria-labelledby="h-part"><div class="wrap">
+<section class="section product product--alt" id="take-part" aria-labelledby="h-part"><div class="container">
+<div data-reveal>
+<p class="section-eyebrow">{{ site.communityEyebrow }}</p>
 <h2 id="h-part">{{ site.communityTitle }}</h2>
-<ul class="community" role="list">
+</div>
+<ul class="grid grid-3 grid--stretch community" role="list" data-reveal>
 {%- for item in site.community %}
-<li><h3><a href="{{ item.href }}">{{ item.label }}</a></h3><p>{{ item.text }}</p></li>
+<li class="card"><h3><a href="{{ item.href }}">{{ item.label }}</a></h3><p>{{ item.text }}</p></li>
 {%- endfor %}
 </ul>
 </div></section>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><span aria-hidden="true">&uarr;</span></button>
