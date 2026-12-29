@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { files, MARKS } from '../lib/family.mjs';
+import { contrast, scanlineOpacity, themeColours } from './support/contrast.mjs';
 
 const NAMES = ['thurbeen', 'thurbox', 'thurcast', 'vega', 'thurstack'];
 const GROUNDS = ['light', 'dark'];
@@ -76,6 +77,51 @@ for (const name of NAMES) {
       for (const file of [`mark-${ground}.svg`, `logo-${ground}.svg`, 'mark-mono.svg', 'icon.svg']) {
         assert.doesNotMatch(files(name)[file], /<style|class=|<animate/, file);
       }
+    });
+  }
+}
+
+const MINIMUM_CONTRAST = 3;
+const WHITE = '#ffffff';
+const lightPage = themeColours('light');
+const clearOn = (colour, ground, scanlines) => contrast(colour, ground, scanlines) >= MINIMUM_CONTRAST;
+const clearOnLight = (colour) =>
+  clearOn(colour, WHITE, 0) && ['bg-primary', 'bg-secondary'].every((ground) => clearOn(colour, lightPage[ground], scanlineOpacity('light')));
+const FREE_PARTS = {
+  pulse: /class="pulse[^>]*stroke="(#[0-9a-f]{6})"/g,
+  'ring of a lit worker': /class="lit[^>]*stroke="(#[0-9a-f]{6})"/g,
+  card: /<path[^>]*stroke="(#[0-9a-f]{6})" stroke-width="2\.5" stroke-linecap="round"/g,
+  tree: /stroke="(#[0-9a-f]{6})" stroke-width="1\.8"/g,
+  star: /<path(?: class="twinkle")? d="[^"]*Z" fill="(#[0-9a-f]{6})"\/>/g,
+};
+const FREE_PARTS_OF = {
+  thurbeen: { tree: 1, 'ring of a lit worker': 3 },
+  thurbox: { tree: 1, 'ring of a lit worker': 3 },
+  thurcast: { tree: 1, 'ring of a lit worker': 3 },
+  vega: { tree: 1, 'ring of a lit worker': 3, pulse: 3, star: 1 },
+  thurstack: { tree: 1, 'ring of a lit worker': 3, card: 2 },
+};
+const MOVING_ONLY = ['pulse', 'ring of a lit worker'];
+const drawingOf = (svg) => svg.slice(svg.lastIndexOf('>\n', svg.lastIndexOf('\n</svg>') - 2) + 2, svg.lastIndexOf('\n</svg>'));
+
+for (const name of NAMES) {
+  for (const moves of ['', '-animated']) {
+    test(`every part of ${name}/mark${moves}-light.svg that stands free is clear on white and on the light page`, () => {
+      const drawing = drawingOf(files(name)[`mark${moves}-light.svg`]);
+      for (const [part, count] of Object.entries(FREE_PARTS_OF[name])) {
+        const colours = [...drawing.matchAll(FREE_PARTS[part])].map(([, colour]) => colour);
+        assert.equal(colours.length, moves || !MOVING_ONLY.includes(part) ? count : 0, part);
+        for (const colour of colours) assert.ok(clearOnLight(colour), `${part} in ${colour}`);
+      }
+    });
+
+    test(`${name}/logo${moves}-light.svg is that mark, then a name and a cursor that are clear on white and on the light page`, () => {
+      const mark = drawingOf(files(name)[`mark${moves}-light.svg`]);
+      const logo = drawingOf(files(name)[`logo${moves}-light.svg`]);
+      assert.ok(logo.startsWith(mark));
+      const colours = [...new Set(logo.slice(mark.length).match(/#[0-9a-f]{6}/g))];
+      assert.ok(colours.length >= 2);
+      for (const colour of colours) assert.ok(clearOnLight(colour), colour);
     });
   }
 }

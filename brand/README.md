@@ -16,7 +16,9 @@ own set in its `brand/` folder.
    without the font. 34 high on the grid, 18 right of the mark, on the line at 44. "thur" in
    the text colour, the rest in red, then a cursor of 11 × 26.
 4. **Colours.** The head and the workers are always filled with ink, so they stand on any
-   ground. Only the tree, the name and a part that stands free change with the ground.
+   ground. Only the tree, the name and a part that stands free change with the ground. A part
+   that stands free takes the darker colour of the light ground, also while it moves; a lit
+   worker keeps an ink ring on a light ground.
 
    | | Dark ground | Light ground |
    | --- | --- | --- |
@@ -31,10 +33,11 @@ own set in its `brand/` folder.
 6. **Clear space.** The margin of the canvas, 6 of 64 on every side, stays empty.
 7. **Smallest size.** The mark 24 pixels, the mark with name 20 pixels high. At 16 pixels only
    `icon.svg`.
-8. **Movement.** One loop of 6 seconds. In the first 1.4 seconds the idea of the product
-   moves; then the workers light up in turn; the rest is still and equal to the still logo.
-   Only opacity, position and the place of a dash change, in the file, without a script. With
-   reduced motion nothing moves.
+8. **Movement.** One loop of 6 seconds. In about the first 1.6 seconds the idea of the product
+   moves; from 2.0 to 3.4 seconds the workers light up in turn (for vega a pulse runs along
+   each ray just before); the rest is still and equal to the still logo. Only opacity,
+   position, size and the place of a dash change, in the file, without a script. With reduced
+   motion nothing moves.
 
 ## Exceptions
 
@@ -42,7 +45,8 @@ own set in its `brand/` folder.
   it. It has no head and no right-angled tree, so rule 2 gives way; it is brought to the
   height of the others (48 of 64), with the line weights, name, colours and movement of the
   rules.
-- **thurstack** has a head of 45 × 21 with two cards behind it, inside the same 52 × 27.
+- **thurstack** has a head of 45 × 21 with two cards behind it, inside the same 52 × 27. The
+  two cards stand free and take the colour of the tree.
 
 ## What each product owns
 

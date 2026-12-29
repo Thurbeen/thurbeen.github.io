@@ -58,6 +58,7 @@ test('the site serves the drawn sets as they are committed', async () => {
 
 const MOST_CHANGES_PER_SECOND = 12;
 const ROW_HEIGHT = 80;
+const HERO_ROW_HEIGHT = 140;
 const WORKER_COLOURS = ['#6eff6e', '#ffb627', '#ff5c54'];
 const LAST_WORKER_RESTS_AT = 3.4;
 const ROUNDING_OF_A_PERCENT = (0.01 / 100) * LOOP_SECONDS;
@@ -72,8 +73,11 @@ test('a film is drawn for the Thurbeen mark and each lead, and for no other proj
 for (const name of FILMED) {
   const { css, light, dark } = films[name];
 
-  test(`the ${name} logo never stops, and changes few times a second`, () => {
+  test(`the ${name} film repeats its loop of ${LOOP_SECONDS} seconds where the page lets it`, () => {
     assert.ok(css.includes(`.film-${name}{animation:film-${name} ${LOOP_SECONDS}s step-end infinite}`));
+  });
+
+  test(`the ${name} film changes few times a second`, () => {
     const changes = changesOf(css);
     assert.ok(changes.length > 1);
     changes.slice(1).forEach(({ second }, i) => {
@@ -90,7 +94,7 @@ for (const name of FILMED) {
 
   test(`the ${name} film follows the loop of the family: its idea moves, its workers light in turn, then it rests`, () => {
     const changes = changesOf(css);
-    const firstLit = WORKER_COLOURS.map((colour) => changes.find(({ row }) => lights(light.frames[row], colour)).second);
+    const firstLit = WORKER_COLOURS.map((colour) => changes.find(({ row }) => lights(dark.frames[row], colour)).second);
     assert.deepEqual(firstLit, [...firstLit].sort((a, b) => a - b));
     assert.equal(new Set(firstLit).size, 3);
     assert.ok(changes[1].second < firstLit[0], 'the idea moves before the first worker lights');
@@ -131,7 +135,8 @@ for (const name of FILMED) {
   }
 
   test(`the two ${name} films change picture at the same moments`, () => {
-    assert.equal(light.frames.length, dark.frames.length);
+    assert.deepEqual(changesOf(light.css), changesOf(dark.css));
+    assert.equal(light.css, css);
     assert.notDeepEqual(light.frames, dark.frames);
   });
 
@@ -146,7 +151,10 @@ test('a lead shows one picture of its film at a time, on rows that common zoom l
   assert.match(styles, /\.mark \{ flex: none; height: 64px; overflow: hidden; line-height: 0; \}/);
   assert.match(styles, /\.film \{ display: block; width: 64px; max-width: none; height: auto; font-size: 80px; \}/);
   assert.match(styles, /\.hero-mark\.mark \{ width: 112px; height: 112px; \}/);
-  for (let zoom = 50; zoom <= 300; zoom += 5) assert.equal((ROW_HEIGHT * zoom) % 100, 0);
+  for (let zoom = 50; zoom <= 300; zoom += 5) {
+    for (const row of [ROW_HEIGHT, HERO_ROW_HEIGHT]) assert.equal((row * zoom) % 100, 0);
+  }
+  assert.ok(styles.includes(`font-size: ${HERO_ROW_HEIGHT}px`));
 });
 
 const MINIMUM_CONTRAST = 3;
@@ -176,9 +184,9 @@ for (const name of FILMED) {
 for (const theme of ['dark', 'light']) {
   test(`the parts of the marks that stand on the page are clear in the ${theme} theme`, () => {
     const page = themeColours(theme);
-    const { line, free } = GROUNDS[theme];
+    const { line, free, freeStates } = GROUNDS[theme];
     for (const background of ['bg-primary', 'bg-secondary'].map((name) => page[name])) {
-      for (const [part, colour] of Object.entries({ line, free })) {
+      for (const [part, colour] of Object.entries({ line, free, ...freeStates })) {
         const ratio = contrast(colour, background, scanlineOpacity(theme));
         assert.ok(ratio >= MINIMUM_CONTRAST, `${part} on ${background}: ${ratio.toFixed(2)}`);
       }
