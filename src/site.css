@@ -18,7 +18,9 @@ body::before { z-index: -1; }
 }
 .mark { flex: none; height: 64px; overflow: hidden; line-height: 0; }
 .film { display: block; width: 64px; max-width: none; height: auto; font-size: 80px; }
-.film.is-away { animation-play-state: paused; }
+.is-away .film { animation-play-state: paused; }
+.hero-mark.mark { width: 112px; height: 112px; }
+.hero-mark .film { width: 112px; font-size: 140px; animation-iteration-count: 1; }
 .motion { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; margin-top: var(--space-sm); color: var(--text-secondary); font-size: var(--text-sm); cursor: pointer; }
 .motion input { width: 1.25rem; height: 1.25rem; accent-color: var(--green); }
 :root:has(#pause-motion:checked) *, :root:has(#pause-motion:checked) *::before, :root:has(#pause-motion:checked) *::after { animation-play-state: paused !important; }
