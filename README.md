@@ -9,7 +9,7 @@ npm run dev       # serve the site locally and rebuild on change
 npm test          # build the site against a fake GitHub API and check the pages
 npm run build     # write the site to _site/
 npm run snapshot  # refresh snapshot.json from GitHub
-npm run logos     # redraw the logos that this site draws in src/logo
+npm run logos     # redraw the five logo sets in brand/ and the films in src/logo
 npm run thurbox   # refresh src/thurbox from the thurbox website
 ```
 
@@ -23,13 +23,12 @@ npm run thurbox   # refresh src/thurbox from the thurbox website
 | The demo videos | The releases of each project, read at each build |
 | The look: styles, script, fonts | `src/thurbox`: unedited files of the [thurbox website](https://github.com/Thurbeen/thurbox/tree/main/website). `SOURCE.txt` names their commit, and `npm run thurbox` refreshes them |
 | What this site adds to that look or changes in it, such as the "Pause animations" control | `src/site.css`, and `src/site.js`, which stops videos from starting by themselves and rests a moving logo that is out of view |
-| The moving logo of a leading project | `src/logo/<name>-film.svg`: its pictures one under the other, drawn by `lib/films.mjs`, which also writes the styles that show them one at a time. The first picture is the still logo, shown when the reader asks for reduced motion |
-| The thurbox logo | `website/assets/logo-mark.svg` of [thurbox](https://github.com/Thurbeen/thurbox), copied to `src/logo/thurbox-mark.svg` |
-| The Thurcast logo | `brand/icon.svg` and `brand/icon-animated.svg` of [thurcast](https://github.com/Thurbeen/thurcast), copied to `src/logo` |
-| The VEGA logo | `brand/vega-mark.svg` and `brand/vega-mark-animated.svg` of [vega](https://github.com/Thurbeen/vega), copied to `src/logo` |
-| The Thurbeen logo on the pages | `src/logo/thurbeen-mark.svg`, drawn by `lib/marks.mjs`, and `src/logo/thurbeen-mark-boot.svg`, which draws itself, by `lib/boot.mjs` |
-| The browser tab icon | `src/mark.svg`, which keeps its dark plate, as the thurbox one does |
-| Logos without a plate, and their colours on a light and a dark page | `lib/marks.mjs`, from the copies in `src/logo` and `src/mark.svg` |
+| The logos of thurbeen, thurbox, thurcast, vega and thurstack | `brand/<name>/`, all drawn here by `lib/family.mjs`; [`brand/README.md`](brand/README.md) holds the rules. The other repositories copy their set from `brand/<name>/` |
+| The lettering in the logos | `lib/glyphs.json`: outlines of JetBrains Mono Bold, made with `python3 scripts/glyphs.py JetBrainsMono-Bold.ttf < scripts/glyphs-jobs.json > lib/glyphs.json`, which needs [fontTools](https://github.com/fonttools/fonttools) |
+| `icon.png` in each set | `rsvg-convert -w 256 -h 256 icon.svg -o icon.png`, by hand after `icon.svg` changes |
+| The Thurbeen logo in the header | `brand/thurbeen/mark-light.svg` or `mark-dark.svg`, by the colour scheme of the reader |
+| The browser tab icon | `brand/thurbeen/icon.svg`, which has its plate |
+| The moving logo at the top of a page and beside a leading project | `src/logo/<name>-film-light.svg` and `-dark.svg`: the pictures of `mark-animated-*.svg` one under the other, twelve a second, drawn by `lib/films.mjs`, which also writes the styles that show them one at a time. The first picture is the still mark, shown when the reader asks for reduced motion. The one at the top plays once |
 
 A repository is listed when it is public, not a fork, not archived and not hidden. Its topics
 choose its group: `thurbox-mods`, then `thurbox-fleet-plugins` or `fleet`, otherwise "More

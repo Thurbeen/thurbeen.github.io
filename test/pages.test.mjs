@@ -8,10 +8,11 @@ import { buildSite } from './support/build-site.mjs';
 const PAGES = ['index.html', '404.html'];
 const FONTS = ['inter', 'jetbrains-mono', 'press-start-2p'];
 const SHARED = ['/css/site.css', '/assets/fonts/press-start-2p-400.woff2', '/assets/fonts/jetbrains-mono-400.woff2', '/js/site.js', '/js/main.js'];
-const LEAD_LOGOS = content.leads.map(({ name }) => `/logo/${name}-film.svg`);
+const filmsOf = (name) => [`/logo/${name}-film-light.svg`, `/logo/${name}-film-dark.svg`];
+const THURBEEN = ['/brand/thurbeen/icon.svg', '/brand/thurbeen/mark-light.svg', '/brand/thurbeen/mark-dark.svg', ...filmsOf('thurbeen')];
 const IMAGES = {
-  'index.html': ['/mark.svg', '/logo/thurbeen-mark.svg', '/logo/thurbeen-mark-boot.svg', ...LEAD_LOGOS],
-  '404.html': ['/mark.svg', '/logo/thurbeen-mark.svg', '/logo/thurbeen-mark-boot.svg'],
+  'index.html': [...THURBEEN, ...content.leads.flatMap(({ name }) => filmsOf(name))],
+  '404.html': THURBEEN,
 };
 const MAX_PAGE_BYTES = 50 * 1024;
 
@@ -25,7 +26,7 @@ before(async () => {
 after(() => site?.remove());
 
 test('the site is two pages, their styles, scripts, fonts with their licences, and logos, robots.txt and the sitemap', async () => {
-  const files = (await readdir(site.output, { recursive: true })).filter((file) => !file.startsWith('logo'));
+  const files = (await readdir(site.output, { recursive: true })).filter((file) => !file.startsWith('logo') && !file.startsWith('brand'));
   assert.deepEqual(files.sort(), [
     '404.html',
     'assets',
@@ -38,7 +39,6 @@ test('the site is two pages, their styles, scripts, fonts with their licences, a
     'js/LICENSE.txt',
     'js/main.js',
     'js/site.js',
-    'mark.svg',
     'robots.txt',
     'sitemap.xml',
   ]);
@@ -70,7 +70,7 @@ test('the thurbox script cannot start a video', async () => {
 
 test('a logo rests while it is out of view', async () => {
   const classes = new Set();
-  const target = { firstElementChild: { classList: { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)) } } };
+  const target = { classList: { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)) } };
   const report = await runSiteScript({ '.mark': [target] });
   report([{ target, isIntersecting: false }]);
   assert.deepEqual([...classes], ['is-away']);
@@ -117,7 +117,7 @@ for (const page of PAGES) {
       .map(([, href]) => href)
       .filter((href) => !href.startsWith('https://') && href !== '#main');
     for (const href of internal) {
-      assert.match(href, /^\/(#[\w-]+|mark\.svg|css\/site\.css|assets\/fonts\/[\w-]+\.woff2)?$/);
+      assert.match(href, /^\/(#[\w-]+|brand\/thurbeen\/icon\.svg|css\/site\.css|assets\/fonts\/[\w-]+\.woff2)?$/);
       const section = href.split('#')[1];
       if (section) assert.match(pages['index.html'], new RegExp(`id="${section}"`));
     }

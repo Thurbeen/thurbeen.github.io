@@ -2,6 +2,7 @@
 layout: base.njk
 ---
 {% from "demo.njk" import player %}
+{% from "film.njk" import film %}
 <section class="hero section"><div class="container">
 {% include "hero-mark.njk" %}
 <h1>{{ site.headline }} <span class="hero-headline-phrase">{{ site.headlinePhrase }}</span></h1>
@@ -21,7 +22,7 @@ layout: base.njk
 <div class="section product{% if loop.index is even %} product--alt{% endif %}"><div class="container"><div class="product__grid" data-reveal>
 <div class="product__text">
 <p class="section-eyebrow">{{ lead.kind }}</p>
-<h3><span class="mark"><img class="film film-{{ lead.name }}" src="/logo/{{ lead.name }}-film.svg" alt=""></span>{{ lead.name }}</h3>
+<h3><span class="mark">{{ film(lead.name, "") }}</span>{{ lead.name }}</h3>
 <p class="product__lede">{{ lead.text }}</p>
 <p class="product__more">{% for link in lead.links %}<a href="{{ link.href }}">{{ link.label }} &rarr;</a>{% endfor %}</p>
 </div>

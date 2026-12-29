@@ -2,7 +2,7 @@ import { publishDemos } from './lib/demo-media.mjs';
 import { publishStyles } from './lib/styles.mjs';
 
 export default function (config) {
-  config.addPassthroughCopy('src/mark.svg');
+  config.addPassthroughCopy('brand/*/*.svg');
   config.addPassthroughCopy('src/logo');
   config.addPassthroughCopy({
     'src/thurbox/assets': 'assets',

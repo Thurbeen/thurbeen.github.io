@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="thurbeen mark">
+<style>
+.lit,.turn,.pulse{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.blink{animation:blink 6s step-end infinite}
+.lit1{animation:lit1 6s linear infinite}.lit2{animation:lit2 6s linear infinite}.lit3{animation:lit3 6s linear infinite}
+}
+@keyframes blink{8.33%{opacity:0}13.33%{opacity:1}18.33%{opacity:0}23.33%{opacity:1}}
+@keyframes lit1{0%,33.33%{opacity:0}35.83%{opacity:1}46.67%{opacity:0}}
+@keyframes lit2{0%,38.33%{opacity:0}40.83%{opacity:1}51.67%{opacity:0}}
+@keyframes lit3{0%,43.33%{opacity:0}45.83%{opacity:1}56.67%{opacity:0}}
+</style>
+<rect x="6" y="7" width="52" height="27" rx="8" fill="#1a080a"/><rect x="7.25" y="8.25" width="49.5" height="24.5" rx="6.75" fill="none" stroke="#ff5c54" stroke-width="2.5"/><path d="M13.78 24.18V22.99Q13.78 22.07 14.38 21.51Q14.98 20.95 15.96 20.95Q16.57 20.95 16.98 21.16Q17.38 21.37 17.64 21.67Q17.91 21.97 18.12 22.28Q18.32 22.59 18.54 22.79Q18.75 22.99 19.06 22.99Q19.63 22.99 19.63 22.34V21.25H21.22V22.44Q21.22 23.35 20.63 23.91Q20.04 24.48 19.05 24.48Q18.43 24.48 18.02 24.27Q17.62 24.05 17.36 23.75Q17.09 23.45 16.88 23.15Q16.68 22.84 16.46 22.64Q16.25 22.44 15.94 22.44Q15.37 22.44 15.37 23.08V24.18ZM22.9 29.65 28.15 15.55H30.1L24.85 29.65Z" fill="#6eff6e"/><rect class="blink" x="35" y="20.5" width="12" height="5.5" rx="1" fill="#6eff6e"/><path d="M32 34V40M14 40H50M14 40V44M32 40V44M50 40V44" fill="none" stroke="#ff5c54" stroke-width="1.8" stroke-linecap="round"/><rect x="9" y="45" width="10" height="10" rx="2.5" fill="#1a080a" stroke="#6eff6e" stroke-width="2.2"/><rect x="9" y="45" width="10" height="10" rx="2.5" class="lit lit1" fill="#6eff6e" stroke="#6eff6e" stroke-width="2.2"/><rect x="27" y="45" width="10" height="10" rx="2.5" fill="#1a080a" stroke="#ffb627" stroke-width="2.2"/><rect x="27" y="45" width="10" height="10" rx="2.5" class="lit lit2" fill="#ffb627" stroke="#ffb627" stroke-width="2.2"/><rect x="45" y="45" width="10" height="10" rx="2.5" fill="#1a080a" stroke="#ff5c54" stroke-width="2.2"/><rect x="45" y="45" width="10" height="10" rx="2.5" class="lit lit3" fill="#ff5c54" stroke="#ff5c54" stroke-width="2.2"/>
+</svg>

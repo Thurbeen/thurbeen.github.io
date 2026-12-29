@@ -3,6 +3,6 @@ document.querySelectorAll('video').forEach((video) => {
 });
 
 const inView = new IntersectionObserver((marks) => {
-  marks.forEach(({ target, isIntersecting }) => target.firstElementChild.classList.toggle('is-away', !isIntersecting));
+  marks.forEach(({ target, isIntersecting }) => target.classList.toggle('is-away', !isIntersecting));
 });
 document.querySelectorAll('.mark').forEach((mark) => inView.observe(mark));

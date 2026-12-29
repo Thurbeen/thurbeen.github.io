@@ -59,7 +59,7 @@ test('no text waits for a font, and each font has its licence', async () => {
 });
 
 test('the rules that wait for a script or a click are served', () => {
-  for (const awaited of ['.nav.scrolled', '.nav-links.open', '.is-revealed', '.back-to-top.visible', 'details[open]', '.film.is-away', '.visually-hidden']) {
+  for (const awaited of ['.nav.scrolled', '.nav-links.open', '.is-revealed', '.back-to-top.visible', 'details[open]', '.is-away .film', '.visually-hidden']) {
     assert.ok(served.includes(awaited), awaited);
   }
 });
@@ -95,7 +95,9 @@ test('the menu is open on a phone that runs no script', () => {
 test('one control stops everything that moves by itself, without a script', async () => {
   const html = await built.read('index.html');
   assert.match(html, /<label class="motion"><input type="checkbox" id="pause-motion"> Pause animations<\/label>/);
-  assert.ok(html.indexOf('id="pause-motion"') < html.indexOf('class="film'));
+  assert.ok(html.indexOf('id="pause-motion"') < html.indexOf('<ol class="leads"'));
+  assert.equal(html.slice(0, html.indexOf('id="pause-motion"')).match(/class="film/g).length, 1);
+  assert.match(served, /\.hero-mark \.film \{[^}]*animation-iteration-count: 1; \}/);
   assert.match(served, /:root:has\(#pause-motion:checked\) \*,[^{]*\{ animation-play-state: paused !important; \}/);
   assert.match(served, /@media \(prefers-reduced-motion: reduce\) \{\s*\.motion \{ display: none; \}/);
 });

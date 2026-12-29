@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title or site.title }}</title>
 <meta name="description" content="{{ site.description }}">
-<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/thurbeen/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/press-start-2p-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
 <nav class="nav" id="nav" aria-label="Main">
-<a href="/" class="nav-brand"><img src="/logo/thurbeen-mark.svg" alt="" class="nav-brand-mark" width="26" height="26">thur<span>been</span></a>
+<a href="/" class="nav-brand"><picture><source media="(prefers-color-scheme: dark)" srcset="/brand/thurbeen/mark-dark.svg"><img src="/brand/thurbeen/mark-light.svg" alt="" class="nav-brand-mark" width="26" height="26"></picture>thur<span>been</span></a>
 <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <ul class="nav-links" id="nav-links" role="list">
 <li><a href="/#start">Start here</a></li>
