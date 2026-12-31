@@ -24,6 +24,7 @@ test('thurbox, thurcast and vega lead, in that order, with their links', () => {
     ['Fleet', 'https://thurbox.thurbeen.eu/#fleet'],
     ['Source', 'https://github.com/Thurbeen/thurbox'],
     ['Source', 'https://github.com/Thurbeen/thurcast'],
+    ['Install', 'https://github.com/Thurbeen/vega#install'],
     ['Source', 'https://github.com/Thurbeen/vega'],
   ]);
 });

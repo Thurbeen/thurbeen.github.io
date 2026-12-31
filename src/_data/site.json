@@ -71,16 +71,20 @@
     {
       "name": "vega",
       "kind": "Mission Control for Fleet · Rust · MIT",
-      "text": "You say what you need. VEGA dispatches each piece of work to a worker Task, follows it, brings you the worker's questions and reports the result. It never does the work itself.",
+      "text": "You say what you need. VEGA gives each piece of work to a worker of its own and shows them in one window. It brings you only what needs you: a question, a plan to decide, a go to merge. It never does the work itself.",
       "links": [
+        {
+          "label": "Install",
+          "href": "https://github.com/Thurbeen/vega#install"
+        },
         {
           "label": "Source",
           "href": "https://github.com/Thurbeen/vega"
         }
       ],
       "demo": {
-        "file": "vega-demo.mp4",
-        "text": "VEGA's first run: a first Task is dispatched, asks a question in its plan, and delivers."
+        "file": "vega-tour.mp4",
+        "text": "One request becomes four workers. One asks for two decisions on its plan, one asks before it merges, and the result opens in the window. 50 seconds, no sound. The window is a released VEGA; the request, the workers and what they say are made up."
       }
     }
   ],
